@@ -7,10 +7,10 @@ export const profile = {
   alternateName: 'Jie Liu',
   url: 'https://jayliu.co.nz',
   email: 'maxazure@gmail.com',
-  cvUrl: '/cv/Jie-Liu-CV.pdf?v=83db2384c48f',
+  cvUrl: '/cv/Jie-Liu-CV.pdf?v=9c67c7cdf5b3',
   location: 'Auckland, New Zealand',
   employer: 'FNZ Group',
-  role: 'Analyst Developer',
+  role: 'Senior Software Engineer',
   updated: '2026-10-11',
   keywords: 'Jay Liu, senior software engineer, FinTech, .NET, ASP.NET Core, React, TypeScript, Azure, microservices, AI integration, AI agent, full stack developer, Auckland, New Zealand, FNZ',
   social: [

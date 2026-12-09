@@ -36,7 +36,7 @@
     "heroBody": "Plus de 18 ans dans les logiciels d’entreprise, des ERP et CRM aux plateformes financières. Je m’appuie sur cette expérience pour concevoir des agents IA, des outils de recherche de connaissances et des systèmes vocaux.",
     "heroSpecialism": "IA d’entreprise et FinTech",
     "viewWork": "Voir les projets choisis",
-    "cvLabel": "CV anglais (PDF, 2 pages, 207 KB)",
+    "cvLabel": "CV anglais (PDF, 2 pages, 63 KB)",
     "focus": "Conception de systèmes d’IA appliquée",
     "aboutLabel": "À propos",
     "aboutHeading": "Comprendre le métier.\nMaîtriser la technique.",
@@ -94,7 +94,7 @@
     "experience": [
       {
         "date": "Oct. 2022 - Aujourd’hui",
-        "role": "Analyste-développeur",
+        "role": "Senior Software Engineer",
         "company": "FNZ Group",
         "place": "Auckland, Nouvelle-Zélande",
         "description": "Analyser et résoudre des problèmes complexes sur des plateformes financières, en veillant à la haute fiabilité du logiciel.",

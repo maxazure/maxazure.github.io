@@ -36,7 +36,7 @@
     "heroBody": "18+ years in enterprise software, from ERP/CRM to financial-platform delivery. I bring that foundation to AI agents, knowledge retrieval and voice systems.",
     "heroSpecialism": "Enterprise AI & FinTech",
     "viewWork": "See selected work",
-    "cvLabel": "CV (English PDF, 2 pages, 207 KB)",
+    "cvLabel": "CV (English PDF, 2 pages, 63 KB)",
     "focus": "Building applied AI systems",
     "aboutLabel": "About me",
     "aboutHeading": "Business context.\nEngineering depth.",
@@ -94,7 +94,7 @@
     "experience": [
       {
         "date": "Oct 2022 - Present",
-        "role": "Analyst Developer",
+        "role": "Senior Software Engineer",
         "company": "FNZ Group",
         "place": "Auckland, New Zealand",
         "description": "Analysing and resolving complex problems in enterprise financial-platform software, with reliability at the centre of delivery.",

@@ -118,7 +118,7 @@ for locale, prefix in locale_roots.items():
     graph = page.graphs[0]["@graph"]
     person = next(x for x in graph if x["@type"] == "Person")
     assert person["worksFor"]["name"] == "FNZ Group"
-    assert person["jobTitle"] == "Analyst Developer"
+    assert person["jobTitle"] == "Senior Software Engineer"
     assert not any(x["@type"] == "LocalBusiness" for x in graph), "Portfolio is a Person"
     assert 'id="research"' not in page.path.read_text(), "Retired third-party research section"
     html = page.path.read_text()
@@ -130,7 +130,7 @@ for locale, prefix in locale_roots.items():
     assert "FNZ" not in hero, "Employer detail belongs with background and experience"
     assert escape(translations[locale]["copy"]["heroSpecialism"], quote=False) in hero
     assert translations[locale]["copy"]["heroName"] in hero
-    assert 'href="/cv/Jie-Liu-CV.pdf?v=83db2384c48f"' in hero and 'linkedin.com/in/jayliuinvers/' in hero
+    assert 'href="/cv/Jie-Liu-CV.pdf?v=9c67c7cdf5b3"' in hero and 'linkedin.com/in/jayliuinvers/' in hero
     assert '<img' not in hero, "Portrait must stay outside the first screen"
     assert html.index('id="about"') < html.index('/images/jay-liu.jpg') < html.index('id="portfolio"')
     assert '<canvas' in hero, "Keep the Transformer field"
@@ -182,7 +182,7 @@ for locale, prefix in locale_roots.items():
     assert all(agent in web_builder for agent in ["Claude Code", "Codex", "OpenCode"]), "Web Builder agent compatibility missing"
 
 pdf = root / "cv/Jie-Liu-CV.pdf"
-assert hashlib.sha256(pdf.read_bytes()).hexdigest() == "83db2384c48f159532bd3aab965691b65da68cd9be8099172180b95a4f5eeb5c", "Public CV differs from the reviewed export"
+assert hashlib.sha256(pdf.read_bytes()).hexdigest() == "9c67c7cdf5b3d0aecf1330ee7b8b0acbc4bda13b76bbf91e44cacea3852b1d08", "Public CV differs from the reviewed export"
 assert (root / "CNAME").read_text().strip() == "jayliu.co.nz"
 assert (root / "brand/social-card.png").is_file()
 assert (root / "content/resume/images/favicon.ico").is_file()

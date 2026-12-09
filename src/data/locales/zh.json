@@ -36,7 +36,7 @@
     "heroBody": "18+ 年企业软件经验，覆盖 ERP／CRM 与金融平台交付。以这些工程积累，构建 AI Agent、知识检索和语音系统。",
     "heroSpecialism": "企业 AI 应用与金融科技",
     "viewWork": "查看重点案例",
-    "cvLabel": "英文简历（PDF，2 页，207 KB）",
+    "cvLabel": "英文简历（PDF，2 页，63 KB）",
     "focus": "构建 AI 应用系统",
     "aboutLabel": "关于我",
     "aboutHeading": "理解业务，\n把系统做扎实。",
@@ -94,7 +94,7 @@
     "experience": [
       {
         "date": "2022 年 10 月至今",
-        "role": "Analyst Developer",
+        "role": "Senior Software Engineer",
         "company": "FNZ Group",
         "place": "新西兰，奥克兰",
         "description": "主要负责分析并解决企业金融平台中的复杂问题，在交付过程中保障软件的高可靠性。",
