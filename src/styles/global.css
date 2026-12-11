@@ -251,7 +251,12 @@ html[lang^='zh'] .contact-section h2{font-family:var(--body);font-size:clamp(38p
 .experience-note{font-size:12px;color:#626b5d;margin-top:18px}
 .open-source-section{display:grid;grid-template-columns:.75fr 1.25fr;gap:70px;padding-block:0 72px;border-bottom:1px solid var(--line)}
 .open-source-section h2{font-size:30px;font-weight:500;letter-spacing:-.025em;line-height:1.2}
-.open-source-section>div>p:last-child{font-size:14px;color:var(--muted);margin-top:18px;max-width:330px}
+.open-source-summary{font-size:14px;color:var(--muted);margin-top:12px}
+.open-source-projects,.oss-contributions-list{margin-top:20px}
+.oss-contributions h3{font-size:clamp(21px,2.4vw,28px);font-weight:500;line-height:1.25}
+.oss-contributions-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.oss-contributions-list p{overflow-wrap:anywhere}
+@media(max-width:550px){.oss-contributions-list{grid-template-columns:1fr}}
 .open-source-section ul{list-style:none}
 .open-source-section li{padding-block:12px 20px;border-top:1px solid var(--line)}
 .open-source-section li .text-link{font-size:18px}

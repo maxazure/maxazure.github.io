@@ -126,6 +126,15 @@ for locale, prefix in locale_roots.items():
     assert featured == ["transactional-crm", "bookkeeping-assistant", "voice-companion", "codexview"], "Featured cases must be equivalent in both languages"
     assert not any("data-project" in a for _,a in page.nodes), "The complete gallery belongs on its own route"
     assert html.index('id="about"') < html.index('id="portfolio"') < html.index('id="resume"') < html.index('id="skills"') < html.index('id="contact"')
+    assert "open-source-contributions" in page.ids, "Open-source contributions anchor missing"
+    oss = html.split('id="open-source-contributions"', 1)[1].split('</section>', 1)[0]
+    assert escape(translations[locale]["ui"]["Selected open-source contributions"], quote=False) in oss
+    links = re.findall(r'href="(https://github[.]com/[^/]+/[^/]+/pull/[0-9]+)"', oss)
+    assert links and len(links) == len(set(links)), "Use distinct upstream PR evidence"
+    if locale == "en":
+        english_oss_links = links
+    else:
+        assert links == english_oss_links, "Contribution links must match across locales"
     hero = html.split('id="home"', 1)[1].split('</section>', 1)[0]
     assert "FNZ" not in hero, "Employer detail belongs with background and experience"
     assert escape(translations[locale]["copy"]["heroSpecialism"], quote=False) in hero
