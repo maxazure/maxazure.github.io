@@ -131,6 +131,7 @@ for locale, prefix in locale_roots.items():
     assert escape(translations[locale]["ui"]["Selected open-source contributions"], quote=False) in oss
     links = re.findall(r'href="(https://github[.]com/[^/]+/[^/]+/pull/[0-9]+)"', oss)
     assert links and len(links) == len(set(links)), "Use distinct upstream PR evidence"
+    assert "https://github.com/rails/rails/pull/59043" in links, "Rails contribution evidence missing"
     if locale == "en":
         english_oss_links = links
     else:
@@ -139,7 +140,7 @@ for locale, prefix in locale_roots.items():
     assert "FNZ" not in hero, "Employer detail belongs with background and experience"
     assert escape(translations[locale]["copy"]["heroSpecialism"], quote=False) in hero
     assert translations[locale]["copy"]["heroName"] in hero
-    assert 'href="/cv/Jie-Liu-CV.pdf?v=9c67c7cdf5b3"' in hero and 'linkedin.com/in/jayliuinvers/' in hero
+    assert 'href="/cv/Jie-Liu-CV.pdf?v=4b8d609e6f66"' in hero and 'linkedin.com/in/jayliuinvers/' in hero
     assert '<img' not in hero, "Portrait must stay outside the first screen"
     assert html.index('id="about"') < html.index('/images/jay-liu.jpg') < html.index('id="portfolio"')
     assert '<canvas' in hero, "Keep the Transformer field"
@@ -191,7 +192,7 @@ for locale, prefix in locale_roots.items():
     assert all(agent in web_builder for agent in ["Claude Code", "Codex", "OpenCode"]), "Web Builder agent compatibility missing"
 
 pdf = root / "cv/Jie-Liu-CV.pdf"
-assert hashlib.sha256(pdf.read_bytes()).hexdigest() == "9c67c7cdf5b3d0aecf1330ee7b8b0acbc4bda13b76bbf91e44cacea3852b1d08", "Public CV differs from the reviewed export"
+assert hashlib.sha256(pdf.read_bytes()).hexdigest() == "4b8d609e6f661b1e33a60586b9656b4ce768423f8aaf2ed05ca6621b0081f2e6", "Public CV differs from the reviewed export"
 assert (root / "CNAME").read_text().strip() == "jayliu.co.nz"
 assert (root / "brand/social-card.png").is_file()
 assert (root / "content/resume/images/favicon.ico").is_file()

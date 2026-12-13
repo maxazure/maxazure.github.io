@@ -2,6 +2,7 @@ import type { SiteContent } from './content';
 
 // Merged upstream PRs; add locale copy before adding another entry.
 export const openSourceContributions = [
+  { name: 'Ruby on Rails', href: 'https://github.com/rails/rails/pull/59043', description: 'Restored Redis subscriptions after an Action Cable listener stopped.' },
   { name: 'CodexView', href: 'https://github.com/codexview/codexview/pull/5', description: 'Automated dependency-ordered npm releases after CI passed, using OIDC.' },
   { name: 'Sinon', href: 'https://github.com/sinonjs/sinon/pull/2785', description: 'Fixed mock expectations for method names inherited from Object.prototype.' },
   { name: 'Resty', href: 'https://github.com/go-resty/resty/pull/1246', description: 'Preserved read errors and partial data for truncated HTTP and gzip responses.' },
