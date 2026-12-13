@@ -7,7 +7,7 @@ export const profile = {
   alternateName: 'Jie Liu',
   url: 'https://jayliu.co.nz',
   email: 'maxazure@gmail.com',
-  cvUrl: '/cv/Jie-Liu-CV.pdf?v=4b8d609e6f66',
+  cvUrl: '/cv/Jie-Liu-CV.pdf?v=91f83ea41aa2',
   location: 'Auckland, New Zealand',
   employer: 'FNZ Group',
   role: 'Senior Software Engineer',
