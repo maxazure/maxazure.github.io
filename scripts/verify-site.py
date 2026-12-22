@@ -130,7 +130,8 @@ for locale, prefix in locale_roots.items():
     oss = html.split('id="open-source-contributions"', 1)[1].split('</section>', 1)[0]
     assert escape(translations[locale]["ui"]["Selected open-source contributions"], quote=False) in oss
     links = re.findall(r'href="([^"]+)"', oss)
-    assert len(links) == len(set(links)) == 7, "Use distinct project links"
+    expected_oss_links = ['https://github.com/HuhDept/WinRust', 'https://github.com/morluto/rea', 'https://github.com/go-resty/resty', 'https://github.com/JuneYaooo/rea-video', 'https://github.com/kvmem/kvmem', 'https://github.com/rails/rails', 'https://github.com/OpenWhispr/openwhispr', 'https://github.com/immerjs/immer', 'https://github.com/floci-io/floci', 'https://github.com/sinonjs/sinon', 'https://github.com/jamiepine/voicebox', 'https://github.com/open-circle/valibot', 'https://github.com/codexview/codexview']
+    assert links == expected_oss_links, "Keep the selected project links distinct and in the agreed order"
     assert all(re.fullmatch(r"https://github[.]com/[\w.-]+/[\w.-]+", link) for link in links), "Use project homepages, not pull requests"
     assert "https://github.com/rails/rails" in links, "Rails project link missing"
     if locale == "en":
