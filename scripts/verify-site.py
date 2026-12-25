@@ -144,7 +144,7 @@ for locale, prefix in locale_roots.items():
     assert "FNZ" not in hero, "Employer detail belongs with background and experience"
     assert escape(translations[locale]["copy"]["heroSpecialism"], quote=False) in hero
     assert translations[locale]["copy"]["heroName"] in hero
-    assert 'href="/cv/Jie-Liu-CV.pdf?v=277129217eda"' in hero and 'linkedin.com/in/jayliuinvers/' in hero
+    assert 'href="/cv/Jie-Liu-CV.pdf?v=0537e60f8700"' in hero and 'linkedin.com/in/jayliuinvers/' in hero
     assert '<img' not in hero, "Portrait must stay outside the first screen"
     assert html.index('id="about"') < html.index('/images/jay-liu.jpg') < html.index('id="portfolio"')
     assert 'data-fern' in hero, "The live fern belongs in the first screen"
@@ -201,7 +201,7 @@ for locale, prefix in locale_roots.items():
     assert all(agent in web_builder for agent in ["Claude Code", "Codex", "OpenCode"]), "Web Builder agent compatibility missing"
 
 pdf = root / "cv/Jie-Liu-CV.pdf"
-assert hashlib.sha256(pdf.read_bytes()).hexdigest() == "277129217eda3c095284d16084c7c7ac10ec02b6b0044cdb5bfaf25f2e82cb35", "Public CV differs from the reviewed export"
+assert hashlib.sha256(pdf.read_bytes()).hexdigest() == "0537e60f8700c11eb0e8dd2a1de1a0a62365eddf95cae8130d95bdc2fc035bd0", "Public CV differs from the reviewed export"
 assert (root / "CNAME").read_text().strip() == "jayliu.co.nz"
 assert (root / "brand/social-card.png").is_file()
 assert (root / "content/resume/images/favicon.ico").is_file()

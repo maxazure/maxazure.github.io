@@ -18,7 +18,7 @@ CodexView's GitHub About was updated on 11 October 2026 to match its README and 
 
 - Editable layout: `docs/cv/Jay-Liu-Public-CV.html`.
 - Published export: `public/cv/Jie-Liu-CV.pdf` (existing URL retained).
-- Two A4 pages, English, 206,610 bytes; links label the language, format, page count and rounded size (207 KB).
+- Two A4 pages, English, 65,703 bytes; links label the language, format, page count and rounded size (66 KB).
 - HTML-to-PDF was first rendered with the installed html2pdf service. The final accessible-structure export used Chromium 152 `Page.printToPDF`, with `preferCSSPageSize`, `generateTaggedPDF` and `generateDocumentOutline` enabled, `displayHeaderFooter` disabled and print backgrounds enabled.
 - No headless Chrome default URL/date header or footer appears. The page numbers and revision date are authored HTML.
 - Update HTML first, regenerate, inspect both pages with Poppler, check metadata/text/URLs/structure, then update the reviewed SHA-256 in `scripts/verify-site.py` and the size labels if necessary. A new source revision invalidates the export review.
@@ -56,3 +56,10 @@ Published on 11 October 2026 with owner approval. PR #1 merged as `47e2a3ed86c62
 ## CV cache correction, 11 October 2026
 
 The owner reported seeing the old employer email. A fresh public download matched the current reviewed PDF (SHA-256 83db2384c48f159532bd3aab965691b65da68cd9be8099172180b95a4f5eeb5c), containing maxazure@gmail.com. The unchanged URL could retain an older browser/PDF-viewer cache; this is the suspected cause, not directly proven on the owner’s device. All CV actions now use a shared profile.cvUrl with a content-hash query version. The same public file is retained, and future CV replacements must refresh the query hash.
+
+
+## AI and hardware revision, 26 December 2026
+
+The CV now matches the website's positioning. Page one keeps every employer, title and date, with a new summary and a three-line skills block. Page two opens with the four measured model-training and hardware items (sources and limits in positioning.md), followed by shorter versions of the CRM, NZ Accounting Assistant and CodexView entries, open-source work, HiLily and education.
+
+Type is Archivo, from static cuts in `docs/cv/fonts/`. Chromium embeds the variable font as Type 3, which some CV readers handle badly; the static cuts embed as TrueType. To export, serve the repository locally, open the HTML and call `Page.printToPDF` with `preferCSSPageSize`, `printBackground`, `generateTaggedPDF` and `generateDocumentOutline`. SHA-256 `0537e60f8700c11eb0e8dd2a1de1a0a62365eddf95cae8130d95bdc2fc035bd0`.
