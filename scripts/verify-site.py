@@ -146,7 +146,8 @@ for locale, prefix in locale_roots.items():
     assert 'href="/cv/Jie-Liu-CV.pdf?v=a287abec43d0"' in hero and 'linkedin.com/in/jayliuinvers/' in hero
     assert '<img' not in hero, "Portrait must stay outside the first screen"
     assert html.index('id="about"') < html.index('/images/jay-liu.jpg') < html.index('id="portfolio"')
-    assert 'data-fern' in hero, "The live fern belongs in the first screen"
+    assert 'data-stage' in hero and hero.count('data-shape=') == 3 and 'stage-pause' in hero, "The live stage, its three shapes and a pause control belong in the first screen"
+    assert hero.count('data-mark=') == 2, "Both headline phrases must match the headline text"
     assert 'class="transformer-field"' in html.split('id="skills"', 1)[1].split('id="contact"', 1)[0], "Keep the Transformer field in Capabilities"
     assert html.index('id="about"') < html.index('id="lab"') < html.index('id="portfolio"')
     lab = html.split('id="lab"', 1)[1].split('id="portfolio"', 1)[0]
@@ -203,6 +204,8 @@ pdf = root / "cv/Jie-Liu-CV.pdf"
 assert hashlib.sha256(pdf.read_bytes()).hexdigest() == "a287abec43d012a3024690765cbb5261847f1a9b0106ef79a2d370cfe31c03fe", "Public CV differs from the reviewed export"
 assert (root / "CNAME").read_text().strip() == "jayliu.co.nz"
 assert (root / "brand/social-card.png").is_file()
+assert (root / "data/network.bin").stat().st_size == 43624, "One byte per trained weight"
+assert (root / "data/board.bin").stat().st_size % 14 == 0
 assert (root / "content/resume/images/favicon.ico").is_file()
 assert (root / "llms.txt").is_file()
 robots = (root / "robots.txt").read_text()

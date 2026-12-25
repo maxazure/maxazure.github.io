@@ -4,7 +4,7 @@ Personal engineering portfolio, built with Astro 7, TypeScript and Tailwind CSS 
 
 The portfolio supports senior software engineering, enterprise AI integration and FDE recruitment conversations. Its homepage explains Jay’s business and delivery focus, then presents measured model-training and hardware work, four attributable cases (enterprise CRM, NZ Accounting Assistant, HiLily and CodexView), career experience, capabilities and direct contact. FDE is an interest, not a past title. The complete 30-project gallery is available in all six languages, with English at `/projects/`.
 
-The first screen is a silver fern drawn live with WebGL 2 (`src/lib/fern.ts`, no dependencies). The owner requested that the existing Transformer animation remain unchanged; it now sits in Capabilities. The owner-supplied portrait appears in About, after the first screen. The two-page public English CV is linked from the hero, contact and project collection. Homepage descriptions distinguish FNZ employment from independent AI work; the established page titles and identity remain.
+The first screen is a cloud of points drawn live with WebGL 2 (`src/lib/stage.ts`, no dependencies) that becomes a silver fern, the owner's bird-call network and the Voice32 board. `scripts/build-stage-data.py` packs the real weights and fabrication data it draws from. The owner requested that the existing Transformer animation remain unchanged; it now sits in Capabilities. The owner-supplied portrait appears in About, after the first screen. The two-page public English CV is linked from the hero, contact and project collection. Homepage descriptions distinguish FNZ employment from independent AI work; the established page titles and identity remain.
 
 ## Develop and verify
 

@@ -7,25 +7,26 @@ import Footer from './Footer.astro';
 import Arrow from './Arrow.astro';
 import FeaturedWork from './FeaturedWork.astro';
 import TransformerField from './TransformerField.astro';
-import FernStage from './FernStage.astro';
+import Stage from './Stage.astro';
 import Lab from './Lab.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = ui(locale);
 const c = copy[locale];
+// The phrase in the headline that belongs to a shape lights up while that shape is on screen.
+const { network, board } = c.stage;
+const headline = c.heroIntro.split(new RegExp(`(${network.mark}|${board.mark})`)).map(text => ({ text, shape: text === network.mark ? 1 : text === board.mark ? 2 : null }));
 ---
 <Header locale={locale} />
 <main id="main">
   <section class="hero" id="home" aria-labelledby="hero-title">
-    <h1 class="hero-name" id="hero-title">{c.heroName}</h1>
-    <FernStage locale={locale} />
     <div class="hero-text shell">
-      <p class="hero-role">{c.role.replaceAll('\n', '')}</p>
-      <p class="hero-specialism">{c.heroSpecialism}</p>
-      <p class="hero-intro">{c.heroIntro}</p>
+      <div class="hero-id"><h1 class="hero-name" id="hero-title">{c.heroName}</h1><p class="hero-role">{c.role.replaceAll('\n', '')}<span>{c.heroSpecialism}</span></p></div>
+      <p class="hero-intro">{headline.map(({ text, shape }) => shape ? <span data-mark={shape}>{text}</span> : text)}</p>
       <p class="hero-description">{c.heroBody}</p>
       <div class="hero-actions"><a class="button button-primary" href="#portfolio">{c.viewWork}<Arrow direction="right" /></a><a class="text-link" href={profile.cvUrl}>{c.cvLabel}<Arrow /></a><a class="text-link" href="https://www.linkedin.com/in/jayliuinvers/" target="_blank" rel="noopener noreferrer">LinkedIn<Arrow /></a></div>
     </div>
+    <Stage locale={locale} />
   </section>
 
   <section class="about-section shell section-space" id="about" aria-labelledby="about-title">

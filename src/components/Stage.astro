@@ -1,0 +1,216 @@
+---
+import { copy, type Locale } from '../data/profile';
+import { locales } from '../lib/locales';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = copy[locale].stage;
+const [before, after] = t.live.split('{n}');
+const shapes = [t.fern, t.network, t.board];
+---
+<canvas class="stage-canvas" data-stage data-lang={locales[locale].lang} aria-hidden="true"></canvas>
+<div class="stage-tools" data-stage-tools hidden>
+  <div class="stage-captions">
+    {shapes.map((shape, i) => <p data-caption hidden={i > 0}>{shape.text}</p>)}
+    <p class="stage-count">{before}<span data-stage-count>0</span>{after}</p>
+  </div>
+  <div class="stage-switch" role="group" aria-label={t.label}>
+    {shapes.map((shape, i) => <button type="button" data-shape={i} aria-pressed={i === 0 ? 'true' : 'false'}><i aria-hidden="true"></i>{shape.name}</button>)}
+    <button type="button" class="stage-pause" data-pause={t.pause} data-play={t.play} aria-label={t.pause}><svg viewBox="0 0 16 16" aria-hidden="true"><path class="bars" d="M4 2h3v12H4zM9 2h3v12H9z"/><path class="play" d="M4 2l9 6-9 6z"/></svg></button>
+  </div>
+</div>
+
+<script>
+  import { Stage, FERN, NETWORK, BOARD, networkLines, boardLines, type Pose, type StageState } from '../lib/stage';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-stage]')!;
+  const root = document.documentElement;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const plain = matchMedia('(forced-colors: active)');
+  const find = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+  const all = <T extends HTMLElement>(selector: string) => [...document.querySelectorAll<T>(selector)];
+  const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = (v: number) => { const t = clamp(v); return t * t * (3 - 2 * t); };
+  const GROW = 4600, CHANGE = 3000, HOLD = 7500;
+
+  function start() {
+    const small = innerWidth < 800;
+    const stage = new Stage(canvas, small ? { startPoints: 160_000, maxPoints: 400_000 } : { startPoints: 350_000, maxPoints: 800_000 });
+    const hero = find('#home'), id = find('.hero-id'), intro = find('.hero-intro');
+    const tools = find('[data-stage-tools]'), count = find('[data-stage-count]');
+    const buttons = all<HTMLButtonElement>('[data-shape]'), captions = all('[data-caption]'), marks = all('[data-mark]');
+    const pause = find<HTMLButtonElement>('.stage-pause');
+    const about = find('#about'), resume = find('#resume'), contact = find('#contact');
+    const portrait = find('[data-portrait]');
+    const entries = all('[data-entry]');
+    const levels = [11, 9, 7, 5, 3, 1];
+    const format = new Intl.NumberFormat(canvas.dataset.lang);
+
+    let w = 0, h = 0;
+    let frame = 0, last = 0, clock = 0;
+    let growing = scrollY < innerHeight * 0.4 && !still.matches ? 0 : GROW;
+    let from = FERN, to = FERN, wanted = FERN, changing = CHANGE, held = 0;
+    let paused = false;
+    let band = levels[0] / 17;
+    let shown = 0;
+    let photo = false;
+    const look = { x: 0, y: 0, toX: 0, toY: 0 };
+
+    const size = () => {
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      stage.resize(w, h, devicePixelRatio);
+      wake();
+    };
+
+    const show = (index: number) => {
+      wanted = index;
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      captions.forEach((caption, i) => { caption.hidden = i !== index; });
+      marks.forEach(mark => mark.classList.toggle('is-lit', Number(mark.dataset.mark) === index));
+      held = 0;
+      wake();
+    };
+
+    /** Moves between the three shapes while the first screen is in view. */
+    function advance(delta: number, visible: boolean) {
+      growing = Math.min(GROW, growing + delta);
+      changing = Math.min(CHANGE, changing + delta);
+      if (changing >= CHANGE) {
+        from = to;
+        if (wanted !== to && stage.ready) { to = wanted; changing = still.matches || paused ? CHANGE : 0; if (still.matches || paused) from = to; }
+        else if (visible && !still.matches && growing >= GROW) {
+          held += delta;
+          if (held > HOLD && stage.ready) show((to + 1) % 3);
+        }
+      }
+      buttons.forEach((button, i) => button.style.setProperty('--held', i === wanted ? String(still.matches ? 1 : clamp(held / HOLD)) : '0'));
+    }
+
+    /** Which part of the page the canvas can be seen through, and what is drawn there. */
+    function scene(time: number): StageState | null {
+      const phone = w < 800;
+      const single = (pose: Partial<Pose>, rest: Partial<StageState>): StageState => {
+        const fern: Pose = { x: 0, y: 0, scale: 1, yaw: 0, pitch: 0, roll: 0, ...pose };
+        return { poses: [fern, fern, fern], from: FERN, to: FERN, mix: 0, unfurl: 1, crown: 0, portrait: 0, rect: [0, 0, 1, 1], band: 0, bandMix: 0, horizon: 0, water: 0, alpha: 1, ...rest };
+      };
+      const contactBox = contact.getBoundingClientRect();
+      if (contactBox.top < h) {
+        const seen = clamp((h - contactBox.top) / h);
+        return single({ x: w * (phone ? 0.72 : 0.7), y: phone ? contactBox.bottom + 8 : h * (1.32 - 0.3 * ease(seen)), scale: phone ? Math.min(h, 844) * 0.064 : Math.min(h * 0.16, w * 0.1), roll: -0.1, yaw: 0.1 * Math.sin(time * 0.3) }, { unfurl: 0.05 * ease(seen) + 0.012 * Math.sin(time * 0.6), alpha: phone ? 0.75 : 1 });
+      }
+      const resumeBox = resume.getBoundingClientRect();
+      if (resumeBox.top < h && resumeBox.bottom > 0) {
+        let nearest = 0, distance = Infinity;
+        entries.forEach((entry, i) => {
+          const box = entry.getBoundingClientRect();
+          const gap = Math.abs(box.top + Math.min(box.height, 200) / 2 - h * 0.42);
+          if (gap < distance) { distance = gap; nearest = i; }
+        });
+        entries.forEach((entry, i) => entry.classList.toggle('is-active', i === nearest));
+        band += (levels[nearest] / 17 - band) * (still.matches ? 1 : 0.07);
+        return single({ x: w * (phone ? 0.98 : w < 1100 ? 0.14 : 0.2), y: h * 1.03, scale: phone ? h * 0.1 : Math.min(h * 0.108, w * 0.068), roll: phone ? -0.2 : -0.06, yaw: 0.12 * Math.sin(time * 0.25) }, { band, bandMix: phone ? 0 : 0.8, alpha: phone ? 0.13 : 1 });
+      }
+      if (about.getBoundingClientRect().bottom <= 0) return null;
+
+      const stacked = w < 1000;
+      const box = portrait.getBoundingClientRect(), top = hero.offsetTop, tall = hero.offsetHeight;
+      // Without motion the picture stays with the page, clear of the photo.
+      const lift = still.matches ? scrollY : scrollY * 0.7;
+      // On narrow screens the picture stands between the name and the headline.
+      const line = top + (stacked ? intro.offsetTop - 18 : tall * 0.79);
+      const room = line - (stacked ? top + id.offsetTop + id.offsetHeight + 8 : 76);
+      const middle = line - room * (stacked ? 0.5 : 0.49) - lift;
+      const lx = look.x, ly = look.y;
+      return {
+        poses: [
+          { x: stacked ? w * 0.52 : w * 0.71, y: line - lift, scale: Math.min(room * 0.104, w * (stacked ? 0.1 : 0.08)), yaw: 0.3 + 0.2 * Math.sin(time * 0.17) + lx * 0.35, pitch: 0.06 + ly * 0.1, roll: 0.04 },
+          { x: w * (stacked ? 0.46 : 0.655), y: middle, scale: Math.min(room * 0.108, w * (stacked ? 0.078 : 0.055)), yaw: -0.7 + 0.24 * Math.sin(time * 0.13) + lx * 0.4, pitch: 0.2 + 0.08 * Math.sin(time * 0.19) + ly * 0.25, roll: 0.1 },
+          { x: w * (stacked ? 0.5 : 0.72), y: middle - room * 0.02, scale: Math.min(room * 0.094, w * (stacked ? 0.082 : 0.053)), yaw: -0.42 + 0.34 * Math.sin(time * 0.16) + lx * 0.4, pitch: -0.92 + 0.08 * Math.sin(time * 0.21) + ly * 0.25, roll: 0 },
+        ],
+        from, to, mix: from === to ? 0 : changing / CHANGE,
+        unfurl: ease(growing / GROW), crown: 1,
+        portrait: photo && !still.matches ? ease((h * 1.02 - box.top) / (h * 0.72)) : 0,
+        rect: [box.left, box.top, box.width, box.height],
+        band: 0, bandMix: 0,
+        horizon: line - lift, water: 1 - ease(scrollY / (tall * 0.45)),
+        alpha: 1,
+      };
+    }
+
+    function draw(now: number) {
+      frame = 0;
+      const delta = last ? now - last : 16;
+      last = now;
+      const moving = !still.matches && !paused;
+      if (moving && delta < 120) clock += delta / 1000;
+      advance(moving ? Math.min(delta, 120) : 0, scrollY < h * 0.4);
+      look.x += (look.toX - look.x) * 0.045;
+      look.y += (look.toY - look.y) * 0.045;
+      const state = scene(clock);
+      if (!state) { last = 0; return; }
+      stage.wind = still.matches ? 0 : 1;
+      stage.gust *= 0.94;
+      stage.render(state, clock);
+      if (moving) {
+        stage.adapt(delta);
+        frame = requestAnimationFrame(draw);
+      } else last = 0;
+      if (Math.abs(stage.points - shown) > 1 && now % 400 < 40 || !shown) {
+        shown = stage.points;
+        count.textContent = format.format(shown);
+      }
+    }
+    function wake() { if (!frame && !document.hidden) { frame = requestAnimationFrame(draw); } }
+
+    const image = new Image();
+    image.src = '/images/jay-liu-light.webp';
+    image.decode().then(() => { stage.setPortrait(image); photo = true; if (!still.matches) root.classList.add('stage-portrait'); wake(); }).catch(() => {});
+
+    const load = async (file: string) => {
+      const response = await fetch(`/data/${file}`);
+      if (!response.ok) throw new Error(`${file}: ${response.status}`);
+      return response.arrayBuffer();
+    };
+    Promise.all([load('network.bin'), load('board.bin')]).then(([network, board]) => {
+      stage.setDrawings(networkLines(new Int8Array(network)), boardLines(new Int16Array(board)));
+      find('.stage-switch').classList.add('is-ready');
+      wake();
+    }).catch(error => console.info(error));
+
+    addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch') return;
+      stage.pointer = { x: event.clientX, y: event.clientY, strength: 1 };
+      if (still.matches) return;
+      look.toX = event.clientX / innerWidth * 2 - 1;
+      look.toY = event.clientY / innerHeight * 2 - 1;
+    }, { passive: true });
+    root.addEventListener('pointerleave', () => { stage.pointer = { ...stage.pointer, strength: 0 }; });
+    let previous = scrollY;
+    addEventListener('scroll', () => {
+      stage.gust = clamp(stage.gust + (scrollY - previous) * 0.00006, -0.03, 0.03);
+      previous = scrollY;
+      wake();
+    }, { passive: true });
+    new ResizeObserver(size).observe(canvas);
+    document.addEventListener('visibilitychange', () => { last = 0; wake(); });
+    still.addEventListener('change', () => { growing = GROW; root.classList.toggle('stage-portrait', photo && !still.matches); wake(); });
+    canvas.addEventListener('webglcontextlost', () => { cancelAnimationFrame(frame); frame = -1; tools.hidden = true; root.classList.remove('stage-on', 'stage-portrait'); });
+
+    buttons.forEach((button, i) => button.addEventListener('click', () => show(i)));
+    pause.addEventListener('click', () => {
+      paused = !paused;
+      pause.classList.toggle('is-paused', paused);
+      pause.setAttribute('aria-label', (paused ? pause.dataset.play : pause.dataset.pause)!);
+      last = 0;
+      wake();
+    });
+
+    tools.hidden = false;
+    root.classList.add('stage-on');
+    size();
+  }
+
+  if (!plain.matches) {
+    try { start(); } catch (error) { console.info(error); }
+  }
+</script>

@@ -197,16 +197,6 @@
     "updatedLabel": "Updated 10 October 2026",
     "heroName": "Jay Liu",
     "portraitName": "Jie Liu",
-    "fern": {
-      "live": "{n} points, four equations, drawn live",
-      "open": "Change the maths",
-      "close": "Close",
-      "note": "A fern is four rules applied at random. Move one and it grows another way.",
-      "curl": "Curl",
-      "spread": "Leaflets",
-      "climb": "Height",
-      "reset": "Reset"
-    },
     "lab": {
       "heading": "Trained, measured,\nput on a chip.",
       "intro": "Models I have tuned and hardware I have designed, on my own machines and in my own time. Every number comes from my own test runs.",
@@ -247,6 +237,26 @@
         "note": "Assembly drawing, revision A."
       },
       "boardAlt": "Assembly drawing of the Voice32 board with two microphones at the top, an ESP32-S3 module in the middle and an amplifier below"
+    },
+    "stage": {
+      "label": "What the points draw",
+      "live": "{n} points of light, drawn live in your browser",
+      "pause": "Pause the animation",
+      "play": "Play the animation",
+      "fern": {
+        "name": "Silver fern",
+        "text": "New Zealand's silver fern, grown from four equations."
+      },
+      "network": {
+        "name": "Neural network",
+        "text": "The bird-call network I trained. Each line is one of its 43,624 weights.",
+        "mark": "tuning the model"
+      },
+      "board": {
+        "name": "Circuit board",
+        "text": "Voice32, a board I designed, drawn from its fabrication files.",
+        "mark": "designing the board"
+      }
     }
   },
   "ui": {

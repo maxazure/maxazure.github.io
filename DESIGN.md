@@ -1,14 +1,14 @@
 ---
 name: Jay Liu Engineering Portfolio
-version: 10
+version: 11
 updated: 2026-12-26
 ---
 
 # Design intent
 
-A personal engineering portfolio for hiring teams. The first screen should show the level of the work before anything is read: a silver fern, New Zealand's emblem, grown live on the GPU from four affine maps and passing through Jay's name. The rest of the page is quiet black and silver typography so the evidence stays easy to read.
+A personal engineering portfolio for hiring teams. The first screen should show the level of the work before anything is read: one cloud of light points over black water that takes three shapes: New Zealand's silver fern, the network Jay trained and the board Jay designed. The name is small, at the owner's request; the headline carries the first screen. The rest of the page is quiet black and silver typography so the evidence stays easy to read.
 
-Version 10 replaces the graphite, paper and orange system at the owner's request.
+Version 10 replaced the graphite, paper and orange system. Version 11 replaces the monochrome fern and the full-width name with the three-shape stage. Both at the owner's request.
 
 ## Colour tokens
 
@@ -20,28 +20,36 @@ Version 10 replaces the graphite, paper and orange system at the owner's request
 | Accent | `#57c7c4` | Paua blue-green: actions, status, improved results |
 | Silver sheet | `#dfe5e6` | Experience section, with ink `#0a0d0e`, muted `#4c585b`, accent `#0b6a72` |
 
-The fern's iridescence comes from a thin-film formula in the shader. It appears where the pointer is and along the selected part of the stem.
+Strong colour belongs to the first screen only: paua blue-green, violet and gold in the points, and two headline highlights, `#6ff0d2` while the network shows and `#ffc27d` while the board shows.
 
 ## Typography
 
-Archivo variable (OFL, weight and width axes), self-hosted, preloaded. Name: weight 700 at 125% width. Headings: weight 600 at 110%. Body: weight 400 at 100%, 16-20px. Chinese, Japanese and Korean use platform sans-serif faces with looser tracking and line height. No monospace labels, no uppercase eyebrows, no section numbers.
+Archivo variable (OFL, weight and width axes), self-hosted, preloaded. Name: weight 700 at 115% width, 20-26px. Headline: weight 600 at 108%, 28-54px. Headings: weight 600 at 110%. Body: weight 400 at 100%, 16-20px. Chinese, Japanese and Korean use platform sans-serif faces with looser tracking and line height. No monospace labels, no uppercase eyebrows, no section numbers.
 
-## The fern
+## The stage
 
-`src/lib/fern.ts` is a self-contained WebGL 2 renderer without dependencies. Each vertex walks its own random sequence of maps, so there is no geometry to download and any prefix of the points is a valid picture. Points accumulate in a half-float buffer and are tone-mapped.
+`src/lib/stage.ts` is a self-contained WebGL 2 renderer without dependencies. Any prefix of the points is a valid picture. Points accumulate in a half-float buffer, grow when out of focus, and are tone-mapped. The water is a second, rippled read of the same buffer.
 
-`src/components/FernStage.astro` places it. The canvas is fixed behind the page at `z-index: -1`. Transparent sections show it and solid sections cover it, so **hero, about, experience and contact must not create stacking contexts or gain backgrounds**.
+- **Silver fern:** each vertex walks its own random sequence of four affine maps. Six fronds form the crown.
+- **Neural network:** `public/data/network.bin` holds the 43,624 trained INT8 weights of the bird-call classifier. Each weight is one line, coloured by sign, with more points for stronger weights. Neurons sit on rings, one ring per layer.
+- **Circuit board:** `public/data/board.bin` holds the copper, pads and silkscreen of Voice32 Rev A from its Gerber files, with module outlines from the assembly drawing. The layers are pulled apart.
+
+`scripts/build-stage-data.py` packs both files. Between shapes, all points pass through one twisting ribbon.
+
+`src/components/Stage.astro` places it. The canvas is fixed behind the page at `z-index: -1`. Transparent sections show it and solid sections cover it, so **hero, about, experience and contact must not create stacking contexts or gain backgrounds**.
 
 | Section | What the canvas shows |
 | --- | --- |
-| Hero | A koru uncoils into a full frond. Three sliders change the maps |
+| Hero | The three shapes in turn, 7.5 seconds each. Buttons choose one; a pause button stops all motion |
 | About | The same points settle into an engraved portrait of Jay. The original photo is in the caption |
 | Experience | Black fern on silver (difference blend). The active role lights its part of the stem |
-| Contact | The koru again |
+| Contact | A koru |
 
-Drawing stops while a solid section covers the canvas or the tab is hidden. The point count adapts to the frame rate, from 60,000 to 1.2 million (500,000 on phones).
+The phrase in the headline that belongs to a shape lights up with it (`stage.*.mark` in the locale files must be an exact part of `heroIntro`).
 
-Without WebGL 2 or JavaScript, a still image takes its place and the original photo is shown larger. With reduced motion the frond is drawn once, fully open, with no portrait morph. Print and forced colours remove it.
+Drawing stops while a solid section covers the canvas or the tab is hidden. The point count adapts to the mean frame time, from 60,000 to 800,000 (400,000 on phones).
+
+Without WebGL 2 or JavaScript, a still image takes its place and the original photo is shown larger. With reduced motion nothing moves by itself and the buttons switch shapes at once. Print and forced colours remove it.
 
 ## Layout
 

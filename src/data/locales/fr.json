@@ -197,16 +197,6 @@
     "updatedLabel": "Mis à jour le 10 octobre 2026",
     "heroName": "Jay Liu",
     "portraitName": "Jie Liu",
-    "fern": {
-      "live": "{n} points, quatre équations, tracés en direct",
-      "open": "Modifier les équations",
-      "close": "Fermer",
-      "note": "Une fougère, ce sont quatre règles appliquées au hasard. Changez-en une et elle pousse autrement.",
-      "curl": "Courbure",
-      "spread": "Folioles",
-      "climb": "Hauteur",
-      "reset": "Réinitialiser"
-    },
     "lab": {
       "heading": "Entraînés, mesurés,\nmis sur une puce.",
       "intro": "Des modèles que j’ai affinés et du matériel que j’ai conçu, sur mes machines et sur mon temps libre. Chaque chiffre vient de mes propres essais.",
@@ -247,6 +237,26 @@
         "note": "Plan d’assemblage, révision A."
       },
       "boardAlt": "Plan d’assemblage de la carte Voice32 : deux microphones en haut, un module ESP32-S3 au centre et un amplificateur en bas"
+    },
+    "stage": {
+      "label": "Ce que dessinent les points",
+      "live": "{n} points de lumière, dessinés en direct dans votre navigateur",
+      "pause": "Mettre l'animation en pause",
+      "play": "Lancer l'animation",
+      "fern": {
+        "name": "Fougère argentée",
+        "text": "La fougère argentée de Nouvelle-Zélande, née de quatre équations."
+      },
+      "network": {
+        "name": "Réseau de neurones",
+        "text": "Le réseau que j'ai entraîné à reconnaître les chants d'oiseaux. Chaque ligne est l'un de ses 43 624 poids.",
+        "mark": "ajuster le modèle"
+      },
+      "board": {
+        "name": "Circuit imprimé",
+        "text": "Voice32, une carte que j'ai conçue, dessinée d'après ses fichiers de fabrication.",
+        "mark": "dessiner la carte"
+      }
     }
   },
   "ui": {
