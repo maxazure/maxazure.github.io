@@ -132,6 +132,8 @@ for locale, prefix in locale_roots.items():
     links = re.findall(r'href="([^"]+)"', oss)
     expected_oss_links = ['https://github.com/HuhDept/WinRust', 'https://github.com/morluto/rea', 'https://github.com/go-resty/resty', 'https://github.com/JuneYaooo/rea-video', 'https://github.com/kvmem/kvmem', 'https://github.com/rails/rails', 'https://github.com/OpenWhispr/openwhispr', 'https://github.com/immerjs/immer', 'https://github.com/floci-io/floci', 'https://github.com/sinonjs/sinon', 'https://github.com/jamiepine/voicebox', 'https://github.com/open-circle/valibot', 'https://github.com/codexview/codexview']
     assert links == expected_oss_links, "Keep the selected project links distinct and in the agreed order"
+    winrust_item = oss.split('href="https://github.com/HuhDept/WinRust"', 1)[1].split("</li>", 1)[0]
+    assert "<p>" not in winrust_item, "WinRust is listed by project name and homepage only"
     assert all(re.fullmatch(r"https://github[.]com/[\w.-]+/[\w.-]+", link) for link in links), "Use project homepages, not pull requests"
     assert "https://github.com/rails/rails" in links, "Rails project link missing"
     if locale == "en":
@@ -142,7 +144,7 @@ for locale, prefix in locale_roots.items():
     assert "FNZ" not in hero, "Employer detail belongs with background and experience"
     assert escape(translations[locale]["copy"]["heroSpecialism"], quote=False) in hero
     assert translations[locale]["copy"]["heroName"] in hero
-    assert 'href="/cv/Jie-Liu-CV.pdf?v=91f83ea41aa2"' in hero and 'linkedin.com/in/jayliuinvers/' in hero
+    assert 'href="/cv/Jie-Liu-CV.pdf?v=277129217eda"' in hero and 'linkedin.com/in/jayliuinvers/' in hero
     assert '<img' not in hero, "Portrait must stay outside the first screen"
     assert html.index('id="about"') < html.index('/images/jay-liu.jpg') < html.index('id="portfolio"')
     assert '<canvas' in hero, "Keep the Transformer field"
@@ -194,7 +196,7 @@ for locale, prefix in locale_roots.items():
     assert all(agent in web_builder for agent in ["Claude Code", "Codex", "OpenCode"]), "Web Builder agent compatibility missing"
 
 pdf = root / "cv/Jie-Liu-CV.pdf"
-assert hashlib.sha256(pdf.read_bytes()).hexdigest() == "91f83ea41aa2bf6f11fec0a2ec4ba7764c56289cf28f198d7d35e38ef7d51554", "Public CV differs from the reviewed export"
+assert hashlib.sha256(pdf.read_bytes()).hexdigest() == "277129217eda3c095284d16084c7c7ac10ec02b6b0044cdb5bfaf25f2e82cb35", "Public CV differs from the reviewed export"
 assert (root / "CNAME").read_text().strip() == "jayliu.co.nz"
 assert (root / "brand/social-card.png").is_file()
 assert (root / "content/resume/images/favicon.ico").is_file()

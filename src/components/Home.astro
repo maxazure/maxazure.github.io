@@ -68,7 +68,7 @@ const c = copy[locale];
         {openSourceContributions.map(({ name, href, description }) => (
           <li>
             <a class="text-link" href={href} target="_blank" rel="noopener noreferrer">{name}<Arrow /></a>
-            <p>{t(description)}</p>
+            {description && <p>{t(description)}</p>}
           </li>
         ))}
       </ul>

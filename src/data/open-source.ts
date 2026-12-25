@@ -2,7 +2,7 @@ import type { SiteContent } from './content';
 
 // Selected project contributions; add locale copy before adding another entry.
 export const openSourceContributions = [
-  { name: 'WinRust', href: 'https://github.com/HuhDept/WinRust', description: 'Improved Windows shell usability and Chinese-language compatibility.' },
+  { name: 'WinRust', href: 'https://github.com/HuhDept/WinRust', description: null },
   { name: 'REA', href: 'https://github.com/morluto/rea', description: 'Co-authored cancellation handling for an installation check.' },
   { name: 'Resty', href: 'https://github.com/go-resty/resty', description: 'Preserved read errors and partial data for truncated HTTP and gzip responses.' },
   { name: 'REA Video', href: 'https://github.com/JuneYaooo/rea-video', description: 'Improved audio and video pipeline reliability and separated speech recognition from CLI language selection.' },
@@ -15,4 +15,4 @@ export const openSourceContributions = [
   { name: 'Voicebox', href: 'https://github.com/jamiepine/voicebox', description: 'Preserved custom server URLs across desktop app startup.' },
   { name: 'Valibot', href: 'https://github.com/open-circle/valibot', description: 'Fixed early exit for synchronous array item validation.' },
   { name: 'CodexView', href: 'https://github.com/codexview/codexview', description: 'Automated dependency-ordered npm releases after CI passed, using OIDC.' },
-] as const satisfies readonly { name: string; href: string; description: keyof SiteContent['ui'] }[];
+] as const satisfies readonly { name: string; href: string; description: keyof SiteContent['ui'] | null }[];
