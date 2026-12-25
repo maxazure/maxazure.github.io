@@ -1,6 +1,6 @@
 # Jay Liu
 
-> Jay Liu (Jie Liu) is a senior software engineer based in Auckland, New Zealand, interested in enterprise AI integration, senior software engineering and forward deployed engineering. His experience includes ERP/CRM, retail software, healthcare systems and delivery-focused financial-platform work at FNZ. His independent projects cover AI agents, knowledge retrieval and speech processing. The homepage presents four cases with responsibilities, engineering decisions and current evidence, followed by career experience and capabilities. FDE is an area of interest, not a past job title.
+> Jay Liu (Jie Liu) is a senior software engineer based in Auckland, New Zealand, interested in enterprise AI integration, senior software engineering and forward deployed engineering. His experience includes ERP/CRM, retail software, healthcare systems and delivery-focused financial-platform work at FNZ. His independent work of the past two years is mostly AI: fine-tuning and quantising open vision and speech models on local GPUs, AI agents and developer tools, on-chip neural networks and voice hardware design. The homepage presents measured results from that work, then four cases with responsibilities, engineering decisions and current evidence, followed by career experience and capabilities. FDE is an area of interest, not a past job title.
 
 ## Public website
 

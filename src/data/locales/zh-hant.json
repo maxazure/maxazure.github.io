@@ -9,6 +9,10 @@
         "關於"
       ],
       [
+        "lab",
+        "模型與硬體"
+      ],
+      [
         "portfolio",
         "重點案例"
       ],
@@ -32,29 +36,29 @@
       "Agent 工作流"
     ],
     "role": "資深軟體工程師",
-    "heroIntro": "理解業務流程，連接現有系統與 AI。",
-    "heroBody": "18+ 年企業軟體經驗，覆蓋 ERP／CRM 與金融平台交付。以這些工程積累，構建 AI Agent、知識檢索和語音系統。",
-    "heroSpecialism": "企業 AI 應用與金融科技",
+    "heroIntro": "從頭到尾做 AI 系統：調校模型，接進業務流程，也設計它運行的那塊電路板。",
+    "heroBody": "18+ 年企業軟體經驗。近兩年，我自己的專案大多與 AI 有關：在本機顯示卡上訓練模型，為程式開發 Agent 做工具，也做語音硬體。",
+    "heroSpecialism": "企業 AI、模型訓練與硬體",
     "viewWork": "查看重點案例",
     "cvLabel": "英文履歷（PDF，2 頁，210 KB）",
     "focus": "構建 AI 應用系統",
     "aboutLabel": "關於我",
-    "aboutHeading": "理解業務，\n把系統做扎實。",
+    "aboutHeading": "企業軟體出身，\n如今專注 AI。",
     "aboutLead": "從業務流程出發，推進到實際可用的軟體。",
     "aboutBody": "我是 Jay，中文名劉傑，目前住在奧克蘭。在中國和紐西蘭的工作涵蓋 ERP／CRM、零售軟體、醫療資訊系統與金融平台，經歷包含開發、架構設計及團隊管理。",
-    "aboutBody2": "在 FNZ，我主要分析並解決複雜的軟體問題，保障系統的高可靠性。個人專案則將 AI 模型、工具與資料接入具體流程，關注結果校驗、失敗後的恢復，以及需要判斷時的人工復核。",
+    "aboutBody2": "在 FNZ，我主要分析並解決複雜的軟體問題，保障系統的高可靠性。工作之外，我做的東西幾乎都是 AI：在自己的顯示卡上微調和壓縮開源模型，為程式開發 Agent 寫工具，給開源專案提交修復，也設計小型語音裝置。結果要校驗，出錯能恢復，需要判斷的地方由人來決定。",
     "skillLabel": "技術能力",
     "skillHeading": "從業務需求，\n推進到系統交付。",
-    "skillIntro": "圍繞業務建模、系統集成和軟體交付，結合企業開發與 AI 應用技術。",
+    "skillIntro": "企業軟體開發的累積，加上訓練模型、運行模型並用到實際工作中的一套技術。",
     "skills": [
       {
-        "name": "企業軟體開發",
-        "summary": "圍繞 ERP／CRM、金融平台與業務應用，完成資料建模、開發和交付。",
+        "name": "模型訓練與推論",
+        "summary": "在單張顯示卡上微調開源模型，壓縮後部署，並測量前後變化。",
         "items": [
-          "C# · .NET · ASP.NET Core",
-          "React · TypeScript · Astro",
-          "Python · FastAPI · Node.js",
-          "SQL Server · PostgreSQL · REST APIs"
+          "QLoRA · LoRA · PyTorch",
+          "NVFP4 · INT8 · llm-compressor",
+          "vLLM · llama.cpp",
+          "獨立測試集 · 誤差分析"
         ]
       },
       {
@@ -65,6 +69,26 @@
           "RAG · 知識檢索 · Agent 記憶",
           "ASR · VAD · TTS · 語音工作流",
           "Claude Code · Codex · OpenCode"
+        ]
+      },
+      {
+        "name": "硬體與嵌入式",
+        "summary": "電路板、韌體，以及直接在晶片上運行的小型神經網路。",
+        "items": [
+          "ESP32-S3 · C / C++",
+          "EasyEDA · Gerber · BOM",
+          "I²S · USB HID",
+          "電路圖與 PCB 佈局 · 晶片上神經網路"
+        ]
+      },
+      {
+        "name": "企業軟體開發",
+        "summary": "圍繞 ERP／CRM、金融平台與業務應用，完成資料建模、開發和交付。",
+        "items": [
+          "C# · .NET · ASP.NET Core",
+          "React · TypeScript · Astro",
+          "Python · FastAPI · Node.js",
+          "SQL Server · PostgreSQL · REST APIs"
         ]
       },
       {
@@ -172,7 +196,58 @@
     ],
     "updatedLabel": "更新於 2026 年 10 月 10 日",
     "heroName": "劉傑",
-    "portraitName": "Jie Liu · 劉傑"
+    "portraitName": "Jie Liu · 劉傑",
+    "fern": {
+      "live": "{n} 個點，四個方程式，即時繪製",
+      "open": "改一改參數",
+      "close": "收起",
+      "note": "一片蕨葉，就是四條規則隨機反覆套用的結果。動一條，它就長成另一個樣子。",
+      "curl": "捲曲",
+      "spread": "小葉",
+      "climb": "高度",
+      "reset": "還原"
+    },
+    "lab": {
+      "heading": "訓練，測量，\n放進晶片。",
+      "intro": "這些模型和硬體，都是我業餘時間在自己的機器上做的。每個數字都來自我自己的測試。",
+      "receipts": {
+        "title": "微調視覺模型，讀懂收據",
+        "body": "我在一張 16 GB 顯示卡上用 QLoRA 微調 Qwen3.5-4B，再壓縮到 4 位元用於部署。在 100 張它從沒見過的收據上，欄位級 F1 從 0.53 升到 0.89。壓縮版的體積不到原來的一半，回答用時約為一半，準確率略有下降。",
+        "note": "CORD 測試集，100 張收據。橫線為 95% 自助法信賴區間。基於開源專案 receipt-vlm。"
+      },
+      "columns": [
+        "版本",
+        "欄位 F1",
+        "體積",
+        "用時中位數"
+      ],
+      "rows": [
+        "原始模型",
+        "微調後",
+        "微調 + 4 位元"
+      ],
+      "speech": {
+        "title": "壓縮後的語音辨識",
+        "body": "Qwen3-ASR-1.7B 經微調並壓縮為 4 位元權重後，同時處理 8 個請求時，每秒能辨識 179 秒音訊，原始模型是 94 秒。英文詞錯誤率從 2.05% 變為 2.22%，所以這一輪換來的是速度，不是準確率。",
+        "note": "每條豎線代表每秒辨識出的一秒語音。"
+      },
+      "speechRows": [
+        "原始模型",
+        "微調 + 4 位元"
+      ],
+      "chip": {
+        "title": "45 kB 裝下整個神經網路",
+        "body": "它靠叫聲分辨十種紐西蘭鳥類。我參照 Pyck 等人 2026 年的論文，用公開錄音訓練，並用純 C 為 ESP32-S3 寫了推論程式。76 段測試錄音中認對 57 段。目前只在模擬器裡運行過，還沒有放進花園實測。",
+        "note": "全部 43,624 個權重，每個一像素，越亮表示越強。"
+      },
+      "chipAlt": "灰階像素網格，每個像素對應鳥鳴辨識網路中的一個權重",
+      "board": {
+        "title": "Voice32，長著兩隻耳朵的電路板",
+        "body": "一塊 63.5 × 78.7 mm 的語音助理載板：ESP32-S3，兩個相距 40.64 mm、用於回聲消除的麥克風，加上功放和電池供電。電路圖、佈局和製板檔案都已完成，並通過設計規則檢查。首批電路板還沒有打樣。",
+        "note": "裝配圖，A 版。"
+      },
+      "boardAlt": "Voice32 電路板裝配圖：上方兩個麥克風，中間是 ESP32-S3 模組，下方是功放"
+    }
   },
   "ui": {
     "Engineering focus": "主攻方向",
@@ -241,10 +316,10 @@
   },
   "meta": {
     "homeTitle": "Jay Liu 劉傑 - 資深軟體工程師 | FinTech | .NET | React | Cloud | AI Integration",
-    "homeDescription": "Jay Liu（劉傑），常駐奧克蘭的資深軟體工程師。18 年以上企業軟體經驗，在 FNZ 參與金融平台交付，個人專案關注 AI 集成、Agent 與語音系統。",
+    "homeDescription": "Jay Liu（劉傑），常駐奧克蘭的資深軟體工程師。18 年以上企業軟體經驗，在 FNZ 參與金融平台交付，個人專案涉及模型微調、AI Agent 與語音硬體。",
     "projectsTitle": "專案與工程實踐 | Jay Liu 劉傑",
     "projectsDescription": "查看 Jay Liu 的 30 個專案案例：企業軟體、AI 應用、語音工作流與開源工程工具，包含專案階段和公開證據鏈接。",
-    "socialAlt": "劉傑，資深軟體工程師。金融科技、雲平台與 AI 應用。紐西蘭奧克蘭。"
+    "socialAlt": "劉傑，資深軟體工程師。企業 AI、模型訓練與硬體。一片銀蕨穿過名字生長。"
   },
   "featured": {
     "transactional-crm": {

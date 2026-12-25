@@ -1,10 +1,10 @@
 # Jay Liu - jayliu.co.nz
 
-Personal engineering portfolio, built with Astro 7, TypeScript and Tailwind CSS 4. Static HTML is generated at build time. Small native disclosures handle mobile navigation and language selection; no React runtime, animation library, analytics or third-party fonts are required.
+Personal engineering portfolio, built with Astro 7, TypeScript and Tailwind CSS 4. Static HTML is generated at build time. Small native disclosures handle mobile navigation and language selection; no React runtime, animation or 3D library, analytics or third-party fonts are required.
 
-The portfolio supports senior software engineering, enterprise AI integration and FDE recruitment conversations. Its homepage explains Jay’s business and delivery focus, then presents four attributable cases (enterprise CRM, NZ Accounting Assistant, HiLily and CodexView), career experience, capabilities and direct contact. FDE is an interest, not a past title. The complete 30-project gallery is available in all six languages, with English at `/projects/`.
+The portfolio supports senior software engineering, enterprise AI integration and FDE recruitment conversations. Its homepage explains Jay’s business and delivery focus, then presents measured model-training and hardware work, four attributable cases (enterprise CRM, NZ Accounting Assistant, HiLily and CodexView), career experience, capabilities and direct contact. FDE is an interest, not a past title. The complete 30-project gallery is available in all six languages, with English at `/projects/`.
 
-The owner requested that the existing Transformer animation remain unchanged. A small rounded-square owner-supplied portrait appears in About, after the first screen. The two-page public English CV is linked from the hero, contact and project collection. Homepage descriptions distinguish FNZ employment from independent AI work; the established page titles and identity remain.
+The first screen is a silver fern drawn live with WebGL 2 (`src/lib/fern.ts`, no dependencies). The owner requested that the existing Transformer animation remain unchanged; it now sits in Capabilities. The owner-supplied portrait appears in About, after the first screen. The two-page public English CV is linked from the hero, contact and project collection. Homepage descriptions distinguish FNZ employment from independent AI work; the established page titles and identity remain.
 
 ## Develop and verify
 
@@ -21,7 +21,7 @@ pnpm preview
 
 `src/data/profile.ts` owns shared identity. `src/data/locales/en.json` is the factual copy source; matching JSON dictionaries provide Simplified Chinese, Traditional Chinese, Japanese, French and Korean. `src/lib/locales.ts` owns routes and language tags. `src/lib/seo.ts` generates metadata and the Person / WebSite / ProfilePage graph. Reusable Astro components live in `src/components`; styles are in `src/styles/global.css`.
 
-`scripts/verify-site.py` validates the generated routes, internal links, legacy anchors, metadata, schema, crawl files and the reviewed public CV. `scripts/build-brand.py` optionally reproduces the checked-in social card and favicon PNGs using Pillow and an OFL Jost 700 TTF. Deployment does not need this optional authoring dependency. The self-hosted WOFF2 licence is in `public/fonts/OFL-Jost.txt`.
+`scripts/verify-site.py` validates the generated routes, internal links, legacy anchors, metadata, schema, crawl files and the reviewed public CV. The social card and `fern-still.webp` are captures of the live hero. The self-hosted font licence is in `public/fonts/OFL-Archivo.txt`.
 
 ## Publish
 

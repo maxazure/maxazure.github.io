@@ -11,8 +11,8 @@ export const profile = {
   location: 'Auckland, New Zealand',
   employer: 'FNZ Group',
   role: 'Senior Software Engineer',
-  updated: '2026-10-11',
-  keywords: 'Jay Liu, senior software engineer, FinTech, .NET, ASP.NET Core, React, TypeScript, Azure, microservices, AI integration, AI agent, full stack developer, Auckland, New Zealand, FNZ',
+  updated: '2026-12-26',
+  keywords: 'Jay Liu, senior software engineer, FinTech, .NET, ASP.NET Core, React, TypeScript, Azure, microservices, AI integration, AI agent, model fine-tuning, LLM quantisation, vLLM, ESP32-S3, PCB design, full stack developer, Auckland, New Zealand, FNZ',
   social: [
     { label: 'GitHub', href: 'https://github.com/maxazure' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jayliuinvers/' },

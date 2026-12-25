@@ -9,6 +9,10 @@
         "About"
       ],
       [
+        "lab",
+        "Models & hardware"
+      ],
+      [
         "portfolio",
         "Selected work"
       ],
@@ -32,29 +36,29 @@
       "Agent workflows"
     ],
     "role": "Senior Software Engineer",
-    "heroIntro": "Connecting business workflows, existing systems and AI.",
-    "heroBody": "18+ years in enterprise software, from ERP/CRM to financial-platform delivery. I bring that foundation to AI agents, knowledge retrieval and voice systems.",
-    "heroSpecialism": "Enterprise AI & FinTech",
+    "heroIntro": "I build AI systems end to end: tuning the model, wiring it into the business, and designing the board it runs on.",
+    "heroBody": "18+ years in enterprise software. For the past two years most of my own work has been AI: models trained on local GPUs, tools for coding agents, and voice hardware.",
+    "heroSpecialism": "Enterprise AI, model training and hardware",
     "viewWork": "See selected work",
     "cvLabel": "CV (English PDF, 2 pages, 210 KB)",
     "focus": "Building applied AI systems",
     "aboutLabel": "About me",
-    "aboutHeading": "Business context.\nEngineering depth.",
+    "aboutHeading": "Enterprise roots.\nAI at the centre.",
     "aboutLead": "I work from the business process through to the software people use.",
     "aboutBody": "I’m Jay (Jie Liu), a software engineer based in Auckland. My background spans ERP/CRM, retail software, healthcare systems and financial platforms in China and New Zealand, including development, architecture and team leadership.",
-    "aboutBody2": "At FNZ, I analyse and resolve complex software problems, with a focus on high reliability. In my independent projects, I connect AI models, tools and data to practical workflows, with explicit checks, recoverable failures and human review where judgement is needed.",
+    "aboutBody2": "At FNZ, I analyse and resolve complex software problems, with a focus on high reliability. Outside that role, nearly everything I build is AI. I fine-tune and compress open models on my own GPUs, write tools for coding agents, contribute fixes to open-source projects and design small voice devices. Results are checked, failures can be recovered, and people make the calls that need judgement.",
     "skillLabel": "Technical capabilities",
     "skillHeading": "From a business requirement\nto a working system.",
-    "skillIntro": "Business modelling, system integration and delivery, supported by a practical enterprise and AI toolkit.",
+    "skillIntro": "Enterprise software experience, with a practical toolkit for training models, running them and putting them to work.",
     "skills": [
       {
-        "name": "Enterprise software",
-        "summary": "ERP/CRM, financial platforms and business applications, from data models to delivery.",
+        "name": "Model training & inference",
+        "summary": "Fine-tuning open models on a single graphics card, compressing them and measuring what changed.",
         "items": [
-          "C# · .NET · ASP.NET Core",
-          "React · TypeScript · Astro",
-          "Python · FastAPI · Node.js",
-          "SQL Server · PostgreSQL · REST APIs"
+          "QLoRA · LoRA · PyTorch",
+          "NVFP4 · INT8 · llm-compressor",
+          "vLLM · llama.cpp",
+          "Held-out test sets · Error analysis"
         ]
       },
       {
@@ -65,6 +69,26 @@
           "RAG · Knowledge retrieval · Agent memory",
           "ASR · VAD · TTS · Speech workflows",
           "Claude Code · Codex · OpenCode"
+        ]
+      },
+      {
+        "name": "Hardware & embedded",
+        "summary": "Circuit boards, firmware and small neural networks that run on the chip.",
+        "items": [
+          "ESP32-S3 · C / C++",
+          "EasyEDA · Gerber · BOM",
+          "I²S · USB HID",
+          "Schematic & PCB layout · On-chip neural networks"
+        ]
+      },
+      {
+        "name": "Enterprise software",
+        "summary": "ERP/CRM, financial platforms and business applications, from data models to delivery.",
+        "items": [
+          "C# · .NET · ASP.NET Core",
+          "React · TypeScript · Astro",
+          "Python · FastAPI · Node.js",
+          "SQL Server · PostgreSQL · REST APIs"
         ]
       },
       {
@@ -172,7 +196,58 @@
     ],
     "updatedLabel": "Updated 10 October 2026",
     "heroName": "Jay Liu",
-    "portraitName": "Jie Liu"
+    "portraitName": "Jie Liu",
+    "fern": {
+      "live": "{n} points, four equations, drawn live",
+      "open": "Change the maths",
+      "close": "Close",
+      "note": "A fern is four rules applied at random. Move one and it grows another way.",
+      "curl": "Curl",
+      "spread": "Leaflets",
+      "climb": "Height",
+      "reset": "Reset"
+    },
+    "lab": {
+      "heading": "Trained, measured,\nput on a chip.",
+      "intro": "Models I have tuned and hardware I have designed, on my own machines and in my own time. Every number comes from my own test runs.",
+      "receipts": {
+        "title": "Reading receipts with a tuned vision model",
+        "body": "I fine-tuned Qwen3.5-4B with QLoRA on one 16 GB graphics card, then compressed it to 4-bit for serving. On 100 receipts it had never seen, field-level F1 rose from 0.53 to 0.89. The compressed version is less than half the size and answers in about half the time, for a small loss in accuracy.",
+        "note": "CORD test set, 100 receipts. Lines show 95% bootstrap intervals. Built on the open receipt-vlm project."
+      },
+      "columns": [
+        "Version",
+        "Field F1",
+        "Size",
+        "Median time"
+      ],
+      "rows": [
+        "Original model",
+        "Fine-tuned",
+        "Fine-tuned, 4-bit"
+      ],
+      "speech": {
+        "title": "Speech recognition, compressed",
+        "body": "Qwen3-ASR-1.7B, tuned and compressed to 4-bit weights, gets through 179 seconds of audio every second with eight requests at once. The original managed 94. English word error moved from 2.05% to 2.22%, so this round bought speed, not accuracy.",
+        "note": "One line is one second of speech, transcribed per second."
+      },
+      "speechRows": [
+        "Original",
+        "Tuned, 4-bit"
+      ],
+      "chip": {
+        "title": "A whole neural network in 45 kB",
+        "body": "It tells ten New Zealand birds apart by their calls. I trained it on public recordings, following a 2026 paper by Pyck et al., and wrote the inference in plain C for the ESP32-S3. It named 57 of 76 test recordings correctly. So far it has run in an emulator, not in a garden.",
+        "note": "All 43,624 weights, one pixel each. Brighter means stronger."
+      },
+      "chipAlt": "Grid of grey pixels, one for each weight in the bird-call network",
+      "board": {
+        "title": "Voice32, a board with two ears",
+        "body": "A 63.5 × 78.7 mm carrier board for a voice assistant: ESP32-S3, two microphones 40.64 mm apart for echo cancellation, an amplifier and battery power. Schematic, layout and fabrication files are done and pass the design-rule checks. The first boards have not been made yet.",
+        "note": "Assembly drawing, revision A."
+      },
+      "boardAlt": "Assembly drawing of the Voice32 board with two microphones at the top, an ESP32-S3 module in the middle and an amplifier below"
+    }
   },
   "ui": {
     "Engineering focus": "Engineering focus",
@@ -241,10 +316,10 @@
   },
   "meta": {
     "homeTitle": "Jay Liu - Senior Software Engineer | FinTech | .NET | React | Cloud | AI Integration",
-    "homeDescription": "Jay Liu, senior software engineer in Auckland. 18+ years in enterprise software, financial-platform delivery at FNZ, and independent applied AI projects.",
+    "homeDescription": "Jay Liu, senior software engineer in Auckland. 18+ years in enterprise software, financial-platform delivery at FNZ, and independent work in model fine-tuning, AI agents and voice hardware.",
     "projectsTitle": "Projects & Engineering Work | Jay Liu",
     "projectsDescription": "Explore 30 projects by Jay Liu: enterprise software, applied AI, voice workflows and open-source engineering tools, with project stages and public evidence.",
-    "socialAlt": "Jay Liu. Senior Software Engineer. FinTech, Cloud and Applied AI. Auckland, New Zealand."
+    "socialAlt": "Jay Liu. Senior Software Engineer. Enterprise AI, model training and hardware. A silver fern grows through the name."
   },
   "featured": {
     "transactional-crm": {

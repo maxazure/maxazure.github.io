@@ -12,7 +12,7 @@ const archive = localePath(locale, 'projects');
 <section class="work-section section-space" id="portfolio" aria-labelledby="work-title">
   <div class="shell">
     <div class="section-header">
-      <div><p class="eyebrow">{t("Selected engineering work")}</p><h2 id="work-title" class="display-heading">{t("From business problems to working systems.")}</h2></div>
+      <div><h2 id="work-title" class="display-heading">{t("From business problems to working systems.")}</h2></div>
     </div>
     <p class="section-description">{t("Four examples of how I approach business software and applied AI, with my role and the available evidence made explicit.")}</p>
     <div class="featured-list">{featuredWork(locale).map((project) => <article class="featured-case" data-featured={project.id}>

@@ -9,6 +9,10 @@
         "关于"
       ],
       [
+        "lab",
+        "模型与硬件"
+      ],
+      [
         "portfolio",
         "重点案例"
       ],
@@ -32,29 +36,29 @@
       "Agent 工作流"
     ],
     "role": "资深软件工程师",
-    "heroIntro": "理解业务流程，连接现有系统与 AI。",
-    "heroBody": "18+ 年企业软件经验，覆盖 ERP／CRM 与金融平台交付。以这些工程积累，构建 AI Agent、知识检索和语音系统。",
-    "heroSpecialism": "企业 AI 应用与金融科技",
+    "heroIntro": "从头到尾做 AI 系统：调模型，接进业务流程，也设计它运行的那块电路板。",
+    "heroBody": "18+ 年企业软件经验。近两年，我自己的项目大多与 AI 有关：在本地显卡上训练模型，为编程 Agent 做工具，也做语音硬件。",
+    "heroSpecialism": "企业 AI、模型训练与硬件",
     "viewWork": "查看重点案例",
     "cvLabel": "英文简历（PDF，2 页，210 KB）",
     "focus": "构建 AI 应用系统",
     "aboutLabel": "关于我",
-    "aboutHeading": "理解业务，\n把系统做扎实。",
+    "aboutHeading": "企业软件出身，\n如今专注 AI。",
     "aboutLead": "从业务流程出发，推进到实际可用的软件。",
     "aboutBody": "我是 Jay，中文名刘杰，目前住在奥克兰。在中国和新西兰的工作涉及 ERP／CRM、零售软件、医疗信息系统和金融平台，经历覆盖开发、架构设计与团队管理。",
-    "aboutBody2": "在 FNZ，我主要分析并解决复杂的软件问题，保障系统的高可靠性。个人项目则将 AI 模型、工具与数据接入具体流程，关注结果校验、失败后的恢复，以及需要判断时的人工复核。",
+    "aboutBody2": "在 FNZ，我主要分析并解决复杂的软件问题，保障系统的高可靠性。工作之外，我做的东西几乎都是 AI：在自己的显卡上微调和压缩开源模型，为编程 Agent 写工具，给开源项目提交修复，也设计小型语音设备。结果要校验，出错能恢复，需要判断的地方由人来定。",
     "skillLabel": "技术能力",
     "skillHeading": "从业务需求，\n推进到系统交付。",
-    "skillIntro": "围绕业务建模、系统集成和软件交付，结合企业开发与 AI 应用技术。",
+    "skillIntro": "企业软件开发的积累，加上训练模型、运行模型并用到实际工作中的一套技术。",
     "skills": [
       {
-        "name": "企业软件开发",
-        "summary": "围绕 ERP／CRM、金融平台与业务应用，完成数据建模、开发和交付。",
+        "name": "模型训练与推理",
+        "summary": "在单张显卡上微调开源模型，压缩后部署，并测量前后变化。",
         "items": [
-          "C# · .NET · ASP.NET Core",
-          "React · TypeScript · Astro",
-          "Python · FastAPI · Node.js",
-          "SQL Server · PostgreSQL · REST APIs"
+          "QLoRA · LoRA · PyTorch",
+          "NVFP4 · INT8 · llm-compressor",
+          "vLLM · llama.cpp",
+          "独立测试集 · 误差分析"
         ]
       },
       {
@@ -65,6 +69,26 @@
           "RAG · 知识检索 · Agent 记忆",
           "ASR · VAD · TTS · 语音工作流",
           "Claude Code · Codex · OpenCode"
+        ]
+      },
+      {
+        "name": "硬件与嵌入式",
+        "summary": "电路板、固件，以及直接在芯片上运行的小型神经网络。",
+        "items": [
+          "ESP32-S3 · C / C++",
+          "EasyEDA · Gerber · BOM",
+          "I²S · USB HID",
+          "原理图与 PCB 布局 · 片上神经网络"
+        ]
+      },
+      {
+        "name": "企业软件开发",
+        "summary": "围绕 ERP／CRM、金融平台与业务应用，完成数据建模、开发和交付。",
+        "items": [
+          "C# · .NET · ASP.NET Core",
+          "React · TypeScript · Astro",
+          "Python · FastAPI · Node.js",
+          "SQL Server · PostgreSQL · REST APIs"
         ]
       },
       {
@@ -172,7 +196,58 @@
     ],
     "updatedLabel": "更新于 2026 年 10 月 10 日",
     "heroName": "刘杰",
-    "portraitName": "Jie Liu · 刘杰"
+    "portraitName": "Jie Liu · 刘杰",
+    "fern": {
+      "live": "{n} 个点，四个方程，实时绘制",
+      "open": "改一改参数",
+      "close": "收起",
+      "note": "一片蕨叶，就是四条规则随机反复套用的结果。动一条，它就长成另一个样子。",
+      "curl": "卷曲",
+      "spread": "小叶",
+      "climb": "高度",
+      "reset": "还原"
+    },
+    "lab": {
+      "heading": "训练，测量，\n放进芯片。",
+      "intro": "这些模型和硬件，都是我业余时间在自己的机器上做的。每个数字都来自我自己的测试。",
+      "receipts": {
+        "title": "微调视觉模型，读懂小票",
+        "body": "我在一张 16 GB 显卡上用 QLoRA 微调 Qwen3.5-4B，再压缩到 4 位用于部署。在 100 张它从没见过的小票上，字段级 F1 从 0.53 升到 0.89。压缩版的体积不到原来的一半，回答用时约为一半，准确率略有下降。",
+        "note": "CORD 测试集，100 张小票。横线为 95% 自助法置信区间。基于开源项目 receipt-vlm。"
+      },
+      "columns": [
+        "版本",
+        "字段 F1",
+        "体积",
+        "用时中位数"
+      ],
+      "rows": [
+        "原始模型",
+        "微调后",
+        "微调 + 4 位"
+      ],
+      "speech": {
+        "title": "压缩后的语音识别",
+        "body": "Qwen3-ASR-1.7B 经微调并压缩为 4 位权重后，同时处理 8 个请求时，每秒能识别 179 秒音频，原始模型是 94 秒。英文词错误率从 2.05% 变为 2.22%，所以这一轮换来的是速度，不是准确率。",
+        "note": "每条竖线代表每秒识别出的一秒语音。"
+      },
+      "speechRows": [
+        "原始模型",
+        "微调 + 4 位"
+      ],
+      "chip": {
+        "title": "45 kB 装下整个神经网络",
+        "body": "它靠叫声分辨十种新西兰鸟类。我参照 Pyck 等人 2026 年的论文，用公开录音训练，并用纯 C 为 ESP32-S3 写了推理程序。76 段测试录音中认对 57 段。目前只在模拟器里运行过，还没有放进花园实测。",
+        "note": "全部 43,624 个权重，每个一像素，越亮表示越强。"
+      },
+      "chipAlt": "灰度像素网格，每个像素对应鸟鸣识别网络中的一个权重",
+      "board": {
+        "title": "Voice32，长着两只耳朵的电路板",
+        "body": "一块 63.5 × 78.7 mm 的语音助手载板：ESP32-S3，两个相距 40.64 mm、用于回声消除的麦克风，加上功放和电池供电。原理图、布局和制板文件都已完成，并通过设计规则检查。首批电路板还没有打样。",
+        "note": "装配图，A 版。"
+      },
+      "boardAlt": "Voice32 电路板装配图：上方两个麦克风，中间是 ESP32-S3 模块，下方是功放"
+    }
   },
   "ui": {
     "Engineering focus": "主攻方向",
@@ -241,10 +316,10 @@
   },
   "meta": {
     "homeTitle": "Jay Liu 刘杰 - 资深软件工程师 | FinTech | .NET | React | Cloud | AI Integration",
-    "homeDescription": "Jay Liu（刘杰），常驻奥克兰的资深软件工程师。18 年以上企业软件经验，在 FNZ 参与金融平台交付，个人项目关注 AI 集成、Agent 与语音系统。",
+    "homeDescription": "Jay Liu（刘杰），常驻奥克兰的资深软件工程师。18 年以上企业软件经验，在 FNZ 参与金融平台交付，个人项目涉及模型微调、AI Agent 与语音硬件。",
     "projectsTitle": "项目与工程实践 | Jay Liu 刘杰",
     "projectsDescription": "查看 Jay Liu 的 30 个项目案例：企业软件、AI 应用、语音工作流与开源工程工具，包含项目阶段和公开证据链接。",
-    "socialAlt": "刘杰，资深软件工程师。金融科技、云平台与 AI 应用。新西兰奥克兰。"
+    "socialAlt": "刘杰，资深软件工程师。企业 AI、模型训练与硬件。一片银蕨穿过名字生长。"
   },
   "featured": {
     "transactional-crm": {

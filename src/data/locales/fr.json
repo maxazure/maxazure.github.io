@@ -9,6 +9,10 @@
         "À propos"
       ],
       [
+        "lab",
+        "Modèles et matériel"
+      ],
+      [
         "portfolio",
         "Projets choisis"
       ],
@@ -32,29 +36,29 @@
       "Workflows d’agents"
     ],
     "role": "Ingénieur logiciel senior",
-    "heroIntro": "Relier les processus métier, les systèmes existants et l’IA.",
-    "heroBody": "Plus de 18 ans dans les logiciels d’entreprise, des ERP et CRM aux plateformes financières. Je m’appuie sur cette expérience pour concevoir des agents IA, des outils de recherche de connaissances et des systèmes vocaux.",
-    "heroSpecialism": "IA d’entreprise et FinTech",
+    "heroIntro": "Je conçois des systèmes d’IA de bout en bout : ajuster le modèle, le relier au métier et dessiner la carte qui le fait tourner.",
+    "heroBody": "Plus de 18 ans dans les logiciels d’entreprise. Depuis deux ans, l’essentiel de mes projets personnels porte sur l’IA : modèles entraînés sur mes GPU, outils pour agents de code et matériel vocal.",
+    "heroSpecialism": "IA d’entreprise, entraînement de modèles et matériel",
     "viewWork": "Voir les projets choisis",
     "cvLabel": "CV anglais (PDF, 2 pages, 210 KB)",
     "focus": "Conception de systèmes d’IA appliquée",
     "aboutLabel": "À propos",
-    "aboutHeading": "Comprendre le métier.\nMaîtriser la technique.",
+    "aboutHeading": "Venu du logiciel d’entreprise.\nCentré sur l’IA.",
     "aboutLead": "Je pars des processus métier pour aller jusqu’au logiciel utilisé au quotidien.",
     "aboutBody": "Je m’appelle Jay (Jie Liu), ingénieur logiciel basé à Auckland. Mon parcours en Chine et en Nouvelle-Zélande couvre les ERP et CRM, les logiciels de commerce de détail, les systèmes de santé et les plateformes financières, avec des responsabilités en développement, architecture et encadrement d’équipe.",
-    "aboutBody2": "Chez FNZ, j’analyse et résous des problèmes logiciels complexes en veillant à une haute fiabilité. Dans mes projets indépendants, je relie modèles d’IA, outils et données à des workflows concrets, en prévoyant des contrôles explicites, la reprise après erreur et une validation humaine lorsque le jugement est nécessaire.",
+    "aboutBody2": "Chez FNZ, j’analyse et résous des problèmes logiciels complexes en veillant à une haute fiabilité. En dehors de ce poste, presque tout ce que je construis relève de l’IA. J’affine et compresse des modèles ouverts sur mes propres GPU, j’écris des outils pour agents de code, je propose des correctifs à des projets open source et je conçois de petits appareils vocaux. Les résultats sont vérifiés, les erreurs récupérables, et les décisions délicates reviennent à une personne.",
     "skillLabel": "Compétences techniques",
     "skillHeading": "Du besoin métier\nau système opérationnel.",
-    "skillIntro": "Modélisation métier, intégration de systèmes et livraison, avec les outils adaptés au logiciel d’entreprise et à l’IA.",
+    "skillIntro": "L’expérience du logiciel d’entreprise, avec les outils pour entraîner des modèles, les faire tourner et les rendre utiles.",
     "skills": [
       {
-        "name": "Logiciels d’entreprise",
-        "summary": "ERP, CRM, plateformes financières et applications métier, du modèle de données à la livraison.",
+        "name": "Entraînement et inférence",
+        "summary": "Affiner des modèles ouverts sur une seule carte graphique, les compresser et mesurer l’écart.",
         "items": [
-          "C# · .NET · ASP.NET Core",
-          "React · TypeScript · Astro",
-          "Python · FastAPI · Node.js",
-          "SQL Server · PostgreSQL · REST APIs"
+          "QLoRA · LoRA · PyTorch",
+          "NVFP4 · INT8 · llm-compressor",
+          "vLLM · llama.cpp",
+          "Jeux de test séparés · Analyse d’erreurs"
         ]
       },
       {
@@ -65,6 +69,26 @@
           "RAG · Recherche de connaissances · Mémoire des agents",
           "ASR · VAD · TTS · Workflows vocaux",
           "Claude Code · Codex · OpenCode"
+        ]
+      },
+      {
+        "name": "Matériel et embarqué",
+        "summary": "Cartes électroniques, micrologiciels et petits réseaux de neurones exécutés sur la puce.",
+        "items": [
+          "ESP32-S3 · C / C++",
+          "EasyEDA · Gerber · BOM",
+          "I²S · USB HID",
+          "Schéma et routage PCB · Réseaux sur puce"
+        ]
+      },
+      {
+        "name": "Logiciels d’entreprise",
+        "summary": "ERP, CRM, plateformes financières et applications métier, du modèle de données à la livraison.",
+        "items": [
+          "C# · .NET · ASP.NET Core",
+          "React · TypeScript · Astro",
+          "Python · FastAPI · Node.js",
+          "SQL Server · PostgreSQL · REST APIs"
         ]
       },
       {
@@ -172,7 +196,58 @@
     ],
     "updatedLabel": "Mis à jour le 10 octobre 2026",
     "heroName": "Jay Liu",
-    "portraitName": "Jie Liu"
+    "portraitName": "Jie Liu",
+    "fern": {
+      "live": "{n} points, quatre équations, tracés en direct",
+      "open": "Modifier les équations",
+      "close": "Fermer",
+      "note": "Une fougère, ce sont quatre règles appliquées au hasard. Changez-en une et elle pousse autrement.",
+      "curl": "Courbure",
+      "spread": "Folioles",
+      "climb": "Hauteur",
+      "reset": "Réinitialiser"
+    },
+    "lab": {
+      "heading": "Entraînés, mesurés,\nmis sur une puce.",
+      "intro": "Des modèles que j’ai affinés et du matériel que j’ai conçu, sur mes machines et sur mon temps libre. Chaque chiffre vient de mes propres essais.",
+      "receipts": {
+        "title": "Lire des tickets de caisse avec un modèle affiné",
+        "body": "J’ai affiné Qwen3.5-4B avec QLoRA sur une seule carte graphique de 16 Go, puis je l’ai compressé en 4 bits pour le déploiement. Sur 100 tickets jamais vus, le score F1 par champ est passé de 0,53 à 0,89. La version compressée pèse moins de la moitié et répond environ deux fois plus vite, avec une légère perte de précision.",
+        "note": "Jeu de test CORD, 100 tickets. Les traits indiquent les intervalles de confiance à 95 % par bootstrap. Fondé sur le projet ouvert receipt-vlm."
+      },
+      "columns": [
+        "Version",
+        "F1 par champ",
+        "Taille",
+        "Temps médian"
+      ],
+      "rows": [
+        "Modèle d’origine",
+        "Affiné",
+        "Affiné, 4 bits"
+      ],
+      "speech": {
+        "title": "Une reconnaissance vocale compressée",
+        "body": "Qwen3-ASR-1.7B, affiné puis compressé en poids 4 bits, traite 179 secondes d’audio par seconde avec huit requêtes simultanées, contre 94 pour l’original. Le taux d’erreur sur les mots en anglais passe de 2,05 % à 2,22 % : cette étape a apporté de la vitesse, pas de la précision.",
+        "note": "Chaque trait est une seconde de parole transcrite par seconde."
+      },
+      "speechRows": [
+        "Original",
+        "Affiné, 4 bits"
+      ],
+      "chip": {
+        "title": "Un réseau de neurones entier dans 45 ko",
+        "body": "Il distingue dix oiseaux de Nouvelle-Zélande à leur chant. Je l’ai entraîné sur des enregistrements publics, d’après un article de Pyck et al. (2026), et j’ai écrit l’inférence en C pour l’ESP32-S3. Il a reconnu 57 enregistrements de test sur 76. Il n’a tourné que dans un émulateur, pas encore dans un jardin.",
+        "note": "Les 43 624 poids, un pixel chacun. Plus clair signifie plus fort."
+      },
+      "chipAlt": "Grille de pixels gris, un pour chaque poids du réseau de reconnaissance d’oiseaux",
+      "board": {
+        "title": "Voice32, une carte à deux oreilles",
+        "body": "Une carte de 63,5 × 78,7 mm pour assistant vocal : ESP32-S3, deux microphones espacés de 40,64 mm pour l’annulation d’écho, un amplificateur et une alimentation sur batterie. Schéma, routage et fichiers de fabrication sont terminés et passent les contrôles de conception. Les premières cartes n’ont pas encore été fabriquées.",
+        "note": "Plan d’assemblage, révision A."
+      },
+      "boardAlt": "Plan d’assemblage de la carte Voice32 : deux microphones en haut, un module ESP32-S3 au centre et un amplificateur en bas"
+    }
   },
   "ui": {
     "Engineering focus": "Domaines de prédilection",
@@ -241,10 +316,10 @@
   },
   "meta": {
     "homeTitle": "Jay Liu | Ingénieur logiciel senior | IA d’entreprise et FinTech",
-    "homeDescription": "Jay Liu, ingénieur logiciel à Auckland. Plus de 18 ans dans les logiciels d’entreprise, des plateformes financières chez FNZ et des projets indépendants d’IA appliquée.",
+    "homeDescription": "Jay Liu, ingénieur logiciel à Auckland. Plus de 18 ans dans les logiciels d’entreprise, des plateformes financières chez FNZ et des projets indépendants : affinage de modèles, agents IA et matériel vocal.",
     "projectsTitle": "Projets et réalisations techniques | Jay Liu",
     "projectsDescription": "Explorez 30 projets de Jay Liu : logiciels d’entreprise, IA appliquée, workflows vocaux et outils open source, avec leur état d’avancement et les éléments publics disponibles.",
-    "socialAlt": "Jay Liu. Ingénieur logiciel senior. FinTech, cloud et IA appliquée. Auckland, Nouvelle-Zélande."
+    "socialAlt": "Jay Liu. Ingénieur logiciel senior. IA d’entreprise, entraînement de modèles et matériel. Une fougère argentée traverse le nom."
   },
   "featured": {
     "transactional-crm": {

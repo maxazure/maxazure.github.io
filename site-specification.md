@@ -1,5 +1,7 @@
 # Jay Liu portfolio specification
 
+> The visual route below was replaced on 26 December 2026. [DESIGN.md](DESIGN.md) version 10 is current for layout, colour, type and motion, and the 10KB JavaScript budget no longer applies. Content, privacy, URL and SEO contracts here still hold.
+
 Updated: 2026-10-11. Owner: Jay Liu. Canonical: https://jayliu.co.nz/. Repository: https://github.com/maxazure/maxazure.github.io. Working and production branch: master.
 
 ## Purpose and success criteria

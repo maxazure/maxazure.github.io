@@ -69,3 +69,15 @@ FNZ: the owner states his main work is analysing and resolving complex problems 
 HiLily: the owner identifies hardware development and hardware/software/system extension as central difficulties, with single/dual microphone echo cancellation, recognition in noisy environments, fast response and audio-input/audio-output language models. Copy attributes guidance and contribution to the volunteer AI Coach role, and keeps hardware/product delivery with the team. No measured latency, recognition score or algorithm invention is claimed.
 
 This is first-party career/project evidence supplied in the conversation, not an independently measured outcome. The six language dictionaries, project summaries, internal usage story and two-page CV are updated together. The underlying demonstration remains an explicitly fictional browser simulation of write safety, not a demonstration of autonomous AI analysis.
+
+
+## AI and hardware positioning, 26 December 2026
+
+The owner asked for the profile to reflect the last two years, which were almost entirely AI work plus some hardware design, and for local model training and fine-tuning to be prominent. FNZ title, dates and duties are unchanged. Each figure comes from the owner's own run records:
+
+| Claim | Source and limits |
+| --- | --- |
+| Receipts: F1 0.530 to 0.885, then 0.853 at 4-bit; 9.1 GB to 3.9 GB; median 2.47 s to 1.14 s | Owner's runs of 15-16 December 2026 on one 16 GB card. CORD test split, 100 receipts, 95% percentile bootstrap. Built on the open `receipt-vlm` project; that project's own earlier runs are not claimed. The original model was not timed on the same server, so its time is left blank |
+| Speech: 94x to 179x real time, English WER 2.05% to 2.22% | Owner's run of 14 December 2026, 200 clips, eight requests at once. Fine-tuning did not improve accuracy, and the copy says so |
+| Bird network: 43,624 weights, about 45 kB, 57 of 76 | Architecture after Pyck et al. 2026. INT8, plain C for ESP32-S3, run in an emulator only |
+| Voice32 revision A | Schematic, layout and fabrication files complete; rule checks clean. Not manufactured |

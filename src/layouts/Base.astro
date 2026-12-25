@@ -18,14 +18,14 @@ const meta = seo(locale, kind);
     <meta name="description" content={meta.description} />
     <meta name="keywords" content={profile.keywords} />
     <meta name="author" content={profile.name} />
-    <meta name="theme-color" content="#121413" />
+    <meta name="theme-color" content="#000000" />
     <meta name="robots" content={kind === '404' ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <link rel="canonical" href={meta.canonical} />
     {meta.alternates.map((item) => <link rel="alternate" hreflang={item.lang} href={item.href} />)}
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/jost-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={meta.title} />

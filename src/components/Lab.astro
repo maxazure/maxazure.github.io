@@ -1,0 +1,72 @@
+---
+import { copy, type Locale } from '../data/profile';
+import { locales } from '../lib/locales';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = copy[locale].lab;
+const lang = locales[locale].lang;
+const decimal = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const bytes = new Intl.NumberFormat(lang, { style: 'unit', unit: 'gigabyte', minimumFractionDigits: 1 });
+// CORD test receipts, field-level F1 with bootstrap interval. The original model was not timed on the same server.
+const runs = [
+  { f1: 0.53, low: 0.483, high: 0.577, size: 9.1, time: null },
+  { f1: 0.885, low: 0.848, high: 0.918, size: 9.1, time: 2.47 },
+  { f1: 0.853, low: 0.808, high: 0.893, size: 3.9, time: 1.14 },
+];
+// Seconds of English audio transcribed per second, eight requests at once.
+const speeds = [94, 179];
+const ticks = (n: number) => Array.from({ length: n }, (_, i) => `M${i + 0.5} 0V1`).join('');
+---
+<section class="lab-section section-space" id="lab" aria-labelledby="lab-title">
+  <div class="shell">
+    <h2 id="lab-title" class="display-heading">{t.heading.split('\n').map(line => <span>{line}</span>)}</h2>
+    <p class="section-description">{t.intro}</p>
+
+    <article class="lab-item lab-receipts">
+      <div class="lab-copy"><h3>{t.receipts.title}</h3><p>{t.receipts.body}</p></div>
+      <div class="lab-figure">
+        <table class="runs">
+          <thead><tr>{t.columns.map(column => <th scope="col">{column}</th>)}</tr></thead>
+          <tbody>{runs.map((run, i) => <tr>
+            <th scope="row">{t.rows[i]}</th>
+            <td><span class="run-value">{decimal.format(run.f1)}</span><span class="run-track" aria-hidden="true" style={`--v:${run.f1};--low:${run.low};--high:${run.high}`}><i></i><b></b></span></td>
+            <td>{bytes.format(run.size)}</td>
+            <td>{run.time ? `${decimal.format(run.time)} s` : '–'}</td>
+          </tr>)}</tbody>
+        </table>
+        <p class="lab-note">{t.receipts.note}</p>
+      </div>
+    </article>
+
+    <article class="lab-item lab-speech" data-run>
+      <div class="lab-copy"><h3>{t.speech.title}</h3><p>{t.speech.body}</p></div>
+      <div class="lab-figure">
+        {speeds.map((speed, i) => <div class="ticks"><p><strong>{speed}×</strong> {t.speechRows[i]}</p><svg viewBox={`0 0 ${speeds[1]} 1`} preserveAspectRatio="none" aria-hidden="true"><path d={ticks(speed)} vector-effect="non-scaling-stroke" /></svg></div>)}
+        <p class="lab-note">{t.speech.note}</p>
+      </div>
+    </article>
+
+    <div class="lab-pair">
+      <article class="lab-item lab-chip">
+        <div class="lab-figure"><img src="/images/bird-network-weights.png" width="544" height="322" alt={t.chipAlt} loading="lazy" decoding="async" /><p class="lab-note">{t.chip.note}</p></div>
+        <div class="lab-copy"><h3>{t.chip.title}</h3><p>{t.chip.body}</p></div>
+      </article>
+      <article class="lab-item lab-board">
+        <div class="lab-figure"><img src="/images/voice32-board.svg" width="512" height="624" alt={t.boardAlt} loading="lazy" decoding="async" /><p class="lab-note">{t.board.note}</p></div>
+        <div class="lab-copy"><h3>{t.board.title}</h3><p>{t.board.body}</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+<script>
+  // The two rows fill in real time: one second for 94 seconds of speech, one second for 179.
+  const run = document.querySelector('[data-run]');
+  if (run && 'IntersectionObserver' in window) {
+    run.classList.add('is-waiting');
+    new IntersectionObserver((seen, observer) => {
+      if (!seen.some(entry => entry.isIntersecting)) return;
+      run.classList.remove('is-waiting');
+      observer.disconnect();
+    }, { threshold: 0.6 }).observe(run);
+  }
+</script>

@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "dist").resolve()
 origin = "https://jayliu.co.nz"
 expected_title = "Jay Liu - Senior Software Engineer | FinTech | .NET | React | Cloud | AI Integration"
-expected_description = "Jay Liu, senior software engineer in Auckland. 18+ years in enterprise software, financial-platform delivery at FNZ, and independent applied AI projects."
+expected_description = "Jay Liu, senior software engineer in Auckland. 18+ years in enterprise software, financial-platform delivery at FNZ, and independent work in model fine-tuning, AI agents and voice hardware."
 locale_roots = {'en': '', 'zh': 'zh/', 'zh-hant': 'zh-hant/', 'ja': 'ja/', 'fr': 'fr/', 'ko': 'ko/'}
 locale_langs = {'en': 'en-NZ', 'zh': 'zh-Hans', 'zh-hant': 'zh-Hant', 'ja': 'ja', 'fr': 'fr', 'ko': 'ko'}
 locale_names = {'en': 'English', 'zh': '简体中文', 'zh-hant': '繁體中文', 'ja': '日本語', 'fr': 'Français', 'ko': '한국어'}
@@ -147,7 +147,12 @@ for locale, prefix in locale_roots.items():
     assert 'href="/cv/Jie-Liu-CV.pdf?v=277129217eda"' in hero and 'linkedin.com/in/jayliuinvers/' in hero
     assert '<img' not in hero, "Portrait must stay outside the first screen"
     assert html.index('id="about"') < html.index('/images/jay-liu.jpg') < html.index('id="portfolio"')
-    assert '<canvas' in hero, "Keep the Transformer field"
+    assert 'data-fern' in hero, "The live fern belongs in the first screen"
+    assert 'class="transformer-field"' in html.split('id="skills"', 1)[1].split('id="contact"', 1)[0], "Keep the Transformer field in Capabilities"
+    assert html.index('id="about"') < html.index('id="lab"') < html.index('id="portfolio"')
+    lab = html.split('id="lab"', 1)[1].split('id="portfolio"', 1)[0]
+    for item in ["receipts", "speech", "chip", "board"]:
+        assert escape(translations[locale]["copy"]["lab"][item]["body"], quote=False) in lab, f"Missing measured result: {item}"
     assert 'class="delivery-responsibilities"' in html
     assert 'href="mailto:maxazure@gmail.com"' in html
 

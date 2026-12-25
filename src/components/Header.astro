@@ -10,7 +10,7 @@ const root = localePath(locale);
 ---
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="wordmark" href={root} aria-label={t('Jay Liu home')}>JAY LIU<span aria-hidden="true">.</span></a>
+    <a class="wordmark" href={root} aria-label={t('Jay Liu home')}>Jay Liu</a>
     <nav class="desktop-nav" aria-label={c.navLabel}>
       {c.nav.map(([id, label]) => <a href={`${kind === 'home' ? '' : root}#${id}`}>{label}</a>)}
     </nav>
@@ -42,6 +42,16 @@ const root = localePath(locale);
   const languageToggle = languages?.querySelector('summary');
   if (header && button && nav && languages && languageToggle) {
     header.classList.add('enhanced');
+    const light = document.querySelector('.experience-section');
+    let queued = false;
+    const tone = () => {
+      queued = false;
+      const box = light?.getBoundingClientRect();
+      header.classList.toggle('is-light', !!box && box.top < 36 && box.bottom > 36);
+      header.classList.toggle('is-scrolled', window.scrollY > 24);
+    };
+    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(tone); } }, { passive: true });
+    tone();
     const closeNav = () => { button.setAttribute('aria-expanded', 'false'); nav.classList.remove('is-open'); };
     const closeLanguages = () => { languages.open = false; };
     const syncFragment = () => { languages.querySelectorAll<HTMLAnchorElement>('a').forEach(link => { link.hash = window.location.hash; }); };
@@ -73,7 +83,7 @@ const root = localePath(locale);
       if (!languages.contains(event.target as Node)) closeLanguages();
       if (!header.contains(event.target as Node)) closeNav();
     });
-    window.matchMedia('(min-width: 800px)').addEventListener('change', () => {
+    window.matchMedia('(min-width: 1000px)').addEventListener('change', () => {
       if (nav.contains(document.activeElement)) header.querySelector<HTMLAnchorElement>('.wordmark')?.focus();
       closeNav();
       if (languages.contains(document.activeElement)) languageToggle.focus();
