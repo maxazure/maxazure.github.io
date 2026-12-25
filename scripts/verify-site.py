@@ -130,10 +130,9 @@ for locale, prefix in locale_roots.items():
     oss = html.split('id="open-source-contributions"', 1)[1].split('</section>', 1)[0]
     assert escape(translations[locale]["ui"]["Selected open-source contributions"], quote=False) in oss
     links = re.findall(r'href="([^"]+)"', oss)
-    expected_oss_links = ['https://github.com/HuhDept/WinRust', 'https://github.com/morluto/rea', 'https://github.com/go-resty/resty', 'https://github.com/JuneYaooo/rea-video', 'https://github.com/kvmem/kvmem', 'https://github.com/rails/rails', 'https://github.com/OpenWhispr/openwhispr', 'https://github.com/immerjs/immer', 'https://github.com/floci-io/floci', 'https://github.com/sinonjs/sinon', 'https://github.com/jamiepine/voicebox', 'https://github.com/open-circle/valibot', 'https://github.com/codexview/codexview']
+    expected_oss_links = ['https://github.com/HuhDept/WinRust', 'https://github.com/rails/rails', 'https://github.com/morluto/rea', 'https://github.com/JuneYaooo/rea-video', 'https://github.com/HKUDS/nanobot', 'https://github.com/floci-io/floci', 'https://github.com/cheeriojs/cheerio', 'https://github.com/immerjs/immer', 'https://github.com/urfave/cli', 'https://github.com/OpenWhispr/openwhispr', 'https://github.com/jamiepine/voicebox', 'https://github.com/go-resty/resty', 'https://github.com/sinonjs/sinon', 'https://github.com/open-circle/valibot', 'https://github.com/Oldcircle/geo-sleuth', 'https://github.com/kellyjonbrazil/jc', 'https://github.com/h3js/h3', 'https://github.com/dzhng/jevgrep', 'https://github.com/kvmem/kvmem']
     assert links == expected_oss_links, "Keep the selected project links distinct and in the agreed order"
-    winrust_item = oss.split('href="https://github.com/HuhDept/WinRust"', 1)[1].split("</li>", 1)[0]
-    assert "<p>" not in winrust_item, "WinRust is listed by project name and homepage only"
+    assert "<p>" not in oss, "Contributions are listed by project name only"
     assert all(re.fullmatch(r"https://github[.]com/[\w.-]+/[\w.-]+", link) for link in links), "Use project homepages, not pull requests"
     assert "https://github.com/rails/rails" in links, "Rails project link missing"
     if locale == "en":
@@ -144,7 +143,7 @@ for locale, prefix in locale_roots.items():
     assert "FNZ" not in hero, "Employer detail belongs with background and experience"
     assert escape(translations[locale]["copy"]["heroSpecialism"], quote=False) in hero
     assert translations[locale]["copy"]["heroName"] in hero
-    assert 'href="/cv/Jie-Liu-CV.pdf?v=0537e60f8700"' in hero and 'linkedin.com/in/jayliuinvers/' in hero
+    assert 'href="/cv/Jie-Liu-CV.pdf?v=a287abec43d0"' in hero and 'linkedin.com/in/jayliuinvers/' in hero
     assert '<img' not in hero, "Portrait must stay outside the first screen"
     assert html.index('id="about"') < html.index('/images/jay-liu.jpg') < html.index('id="portfolio"')
     assert 'data-fern' in hero, "The live fern belongs in the first screen"
@@ -201,7 +200,7 @@ for locale, prefix in locale_roots.items():
     assert all(agent in web_builder for agent in ["Claude Code", "Codex", "OpenCode"]), "Web Builder agent compatibility missing"
 
 pdf = root / "cv/Jie-Liu-CV.pdf"
-assert hashlib.sha256(pdf.read_bytes()).hexdigest() == "0537e60f8700c11eb0e8dd2a1de1a0a62365eddf95cae8130d95bdc2fc035bd0", "Public CV differs from the reviewed export"
+assert hashlib.sha256(pdf.read_bytes()).hexdigest() == "a287abec43d012a3024690765cbb5261847f1a9b0106ef79a2d370cfe31c03fe", "Public CV differs from the reviewed export"
 assert (root / "CNAME").read_text().strip() == "jayliu.co.nz"
 assert (root / "brand/social-card.png").is_file()
 assert (root / "content/resume/images/favicon.ico").is_file()

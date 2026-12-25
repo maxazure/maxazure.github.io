@@ -56,12 +56,7 @@ const c = copy[locale];
     <section class="oss-contributions" id="open-source-contributions" aria-labelledby="oss-contributions-title">
       <h3 id="oss-contributions-title">{t("Selected open-source contributions")}</h3>
       <ul class="oss-contributions-list">
-        {openSourceContributions.map(({ name, href, description }) => (
-          <li>
-            <a class="text-link" href={href} target="_blank" rel="noopener noreferrer">{name}<Arrow /></a>
-            {description && <p>{t(description)}</p>}
-          </li>
-        ))}
+        {openSourceContributions.map(({ name, href }) => <li><a href={href} target="_blank" rel="noopener noreferrer">{name}</a></li>)}
       </ul>
     </section>
   </section></div>

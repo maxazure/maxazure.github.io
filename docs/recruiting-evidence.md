@@ -18,7 +18,7 @@ CodexView's GitHub About was updated on 11 October 2026 to match its README and 
 
 - Editable layout: `docs/cv/Jay-Liu-Public-CV.html`.
 - Published export: `public/cv/Jie-Liu-CV.pdf` (existing URL retained).
-- Two A4 pages, English, 65,703 bytes; links label the language, format, page count and rounded size (66 KB).
+- Two A4 pages, English, 76,371 bytes; links label the language, format, page count and rounded size (76 KB).
 - HTML-to-PDF was first rendered with the installed html2pdf service. The final accessible-structure export used Chromium 152 `Page.printToPDF`, with `preferCSSPageSize`, `generateTaggedPDF` and `generateDocumentOutline` enabled, `displayHeaderFooter` disabled and print backgrounds enabled.
 - No headless Chrome default URL/date header or footer appears. The page numbers and revision date are authored HTML.
 - Update HTML first, regenerate, inspect both pages with Poppler, check metadata/text/URLs/structure, then update the reviewed SHA-256 in `scripts/verify-site.py` and the size labels if necessary. A new source revision invalidates the export review.
@@ -60,6 +60,6 @@ The owner reported seeing the old employer email. A fresh public download matche
 
 ## AI and hardware revision, 26 December 2026
 
-The CV now matches the website's positioning. Page one keeps every employer, title and date, with a new summary and a three-line skills block. Page two opens with the four measured model-training and hardware items (sources and limits in positioning.md), followed by shorter versions of the CRM, NZ Accounting Assistant and CodexView entries, open-source work, HiLily and education.
+The CV now matches the website's positioning. Page one keeps every employer, title and date, with a new summary and a three-line skills block. Page two opens with the four measured model-training and hardware items (sources and limits in positioning.md), followed by shorter versions of the CRM, NZ Accounting Assistant and CodexView entries, open-source contributions, HiLily and education. At the owner's request the open-source section lists project names only, without describing the contributions. Each listed project has a contribution by the owner in its history.
 
-Type is Archivo, from static cuts in `docs/cv/fonts/`. Chromium embeds the variable font as Type 3, which some CV readers handle badly; the static cuts embed as TrueType. To export, serve the repository locally, open the HTML and call `Page.printToPDF` with `preferCSSPageSize`, `printBackground`, `generateTaggedPDF` and `generateDocumentOutline`. SHA-256 `0537e60f8700c11eb0e8dd2a1de1a0a62365eddf95cae8130d95bdc2fc035bd0`.
+Type is Archivo, from static cuts in `docs/cv/fonts/`. Chromium embeds the variable font as Type 3, which some CV readers handle badly; the static cuts embed as TrueType. To export, serve the repository locally, open the HTML and call `Page.printToPDF` with `preferCSSPageSize`, `printBackground`, `generateTaggedPDF` and `generateDocumentOutline`. SHA-256 `a287abec43d012a3024690765cbb5261847f1a9b0106ef79a2d370cfe31c03fe`.

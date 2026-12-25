@@ -172,11 +172,10 @@ html:lang(zh-Hans) .hero-name,html:lang(zh-Hant) .hero-name{line-height:1;letter
 .open-source-projects p{color:var(--muted);font-size:16px}
 .oss-contributions{margin-top:clamp(72px,8vw,120px)}
 .oss-contributions h3{font-size:clamp(25px,2.3vw,36px);letter-spacing:-.025em;line-height:1.12;margin-bottom:28px}
-.oss-contributions li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,120px);align-items:center;border-top:1px solid var(--line);padding-block:12px}
-.oss-contributions li .text-link{font-size:clamp(21px,2vw,31px);font-weight:600;font-stretch:110%;letter-spacing:-.025em;text-decoration-color:transparent;justify-self:start}
-.oss-contributions li .arrow{opacity:0;transition:opacity .2s,transform .2s}
-.oss-contributions li .text-link:is(:hover,:focus-visible) .arrow{opacity:1}
-.oss-contributions li p{color:var(--muted);font-size:16px}
+.oss-contributions-list{display:flex;flex-wrap:wrap;gap:.1em .75em;font-size:clamp(26px,3.7vw,60px);font-weight:600;font-stretch:110%;letter-spacing:-.035em;line-height:1.22}
+.oss-contributions-list a{display:inline-block;transition:color .2s}
+.oss-contributions-list:hover a{color:var(--muted)}
+.oss-contributions-list a:is(:hover,:focus-visible){color:var(--accent)}
 
 /* Experience: a silver sheet laid over the canvas with a difference blend, so the fern reads black on silver. */
 .experience-section{--paper:#0a0d0e;--muted:#4c585b;--line:rgba(10,13,14,.24);--accent:#0b6a72;position:relative;color:var(--paper)}
@@ -298,7 +297,6 @@ html:lang(ja) :is(h1,h2,h3,.hero-intro){word-break:auto-phrase}
   .case-reasoning>div{grid-template-columns:1fr;gap:2px}
   .work-archive-link{align-items:flex-start;flex-direction:column;gap:8px}.work-archive-link .text-link{white-space:normal}
   .open-source-projects{grid-template-columns:1fr}
-  .oss-contributions li{grid-template-columns:1fr;gap:2px}.oss-contributions li .arrow{opacity:1;width:.6em}
   .experience-layout{padding-left:0}.experience-company span{display:block;margin:0}
   .skills-grid,.project-gallery{grid-template-columns:1fr;gap:52px}
   .contact-section{padding-block:96px 48px}.contact-links{flex-direction:column;gap:0}
